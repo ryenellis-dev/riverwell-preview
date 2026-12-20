@@ -14,7 +14,7 @@
 /* Layout: a slow river down the page. Ivory rooms separated by navy bands, generous air, arched frames, gold only as thread. */
 :root{
   --bg:#FAF6F0; --surface:#FFFFFF; --beige:#EFE6D8; --taupe:#BCA78F;
-  --fg:#1B2A4A; --muted:#5B6678; --blue:#5E7A96; --gold:#B8913E; --gold-soft:#D9BE7E;
+  --fg:#1B2A4A; --muted:#4C576A; --blue:#48627D; --gold:#B8913E; --gold-soft:#D9BE7E; --gold-text:#7F5D18;
   --navy:#1B2A4A; --on-navy:#F5EEE2; --on-navy-muted:#B9C3D3;
   --line:rgba(27,42,74,.14); --shadow:0 18px 50px -24px rgba(27,42,74,.35);
   --btn-bg:#1B2A4A; --btn-fg:#FAF6F0; --nav-bg:rgba(250,246,240,.92);
@@ -25,20 +25,20 @@
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
   --bg:#0F1828; --surface:#162238; --beige:#1A2740; --taupe:#8D7B67;
-  --fg:#EFE8DC; --muted:#A9B2C1; --blue:#8FA8C2; --gold:#D4B062; --gold-soft:#A88C4E;
+  --fg:#EFE8DC; --muted:#A9B2C1; --blue:#8FA8C2; --gold:#D4B062; --gold-soft:#A88C4E; --gold-text:#D4B062;
   --navy:#0A1120; --on-navy:#F5EEE2; --on-navy-muted:#9FAABD;
   --line:rgba(239,232,220,.13); --shadow:0 18px 50px -24px rgba(0,0,0,.7);
   --btn-bg:#D4B062; --btn-fg:#0F1828; --nav-bg:rgba(15,24,40,.9); color-scheme:dark}}
 :root[data-theme="dark"]{
   --bg:#0F1828; --surface:#162238; --beige:#1A2740; --taupe:#8D7B67;
-  --fg:#EFE8DC; --muted:#A9B2C1; --blue:#8FA8C2; --gold:#D4B062; --gold-soft:#A88C4E;
+  --fg:#EFE8DC; --muted:#A9B2C1; --blue:#8FA8C2; --gold:#D4B062; --gold-soft:#A88C4E; --gold-text:#D4B062;
   --navy:#0A1120; --on-navy:#F5EEE2; --on-navy-muted:#9FAABD;
   --line:rgba(239,232,220,.13); --shadow:0 18px 50px -24px rgba(0,0,0,.7);
   --btn-bg:#D4B062; --btn-fg:#0F1828; --nav-bg:rgba(15,24,40,.9); color-scheme:dark}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-weight:300;font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-weight:400;font-variant-numeric:lining-nums;font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--nav-bg)}
 a{color:inherit}
 h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:.005em}
@@ -70,7 +70,7 @@ li.ph{border-bottom:1px solid var(--line)}
 .crisis strong{color:var(--on-navy);font-weight:500}
 
 /* nav */
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;transition:background .6s var(--ease),box-shadow .6s var(--ease),backdrop-filter .6s}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;transition:background .2s,box-shadow .2s}
 .nav.solid{background:var(--nav-bg);box-shadow:0 1px 0 var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1rem}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
@@ -86,6 +86,7 @@ li.ph{border-bottom:1px solid var(--line)}
 .drawer{border-top:1px solid var(--line);background:var(--nav-bg)}
 .drawer .wrap{display:grid;gap:.2rem;padding-block:1rem 1.4rem}
 .drawer a{text-decoration:none;font-family:var(--display);font-size:1.5rem;padding:.35rem 0}
+.drawer .wrap a.btn{padding:1em 1.8em}
 .drawer .btn{justify-self:start;margin-top:.8rem;font-family:var(--sans);font-size:.8rem}
 @media (max-width:900px){.links{display:none}.menu-btn{display:inline-block}}
 @media (min-width:901px){.drawer{display:none!important}}
@@ -97,6 +98,7 @@ li.ph{border-bottom:1px solid var(--line)}
 .hero h1{font-size:clamp(2.6rem,5.6vw,4.6rem);font-weight:500}
 .hero h1 em{font-style:italic;font-weight:400}
 .hero .tag{display:flex;align-items:center;gap:.9rem;text-wrap:balance;font-family:var(--display);font-style:italic;font-size:clamp(1.2rem,1.8vw,1.4rem);color:var(--fg)}
+.hero .tag i{display:inline-block}
 .hero .tag::before{content:"";width:40px;height:1px;background:var(--gold);flex:none}
 .hero p.lede{font-size:1.12rem;color:var(--muted);max-width:30em}
 .cta-row{display:flex;flex-wrap:wrap;gap:.9rem}
@@ -109,7 +111,7 @@ li.ph{border-bottom:1px solid var(--line)}
 .hero-art .note{position:absolute;left:-28px;bottom:42px;background:var(--surface);border-radius:18px;padding:1rem 1.2rem;box-shadow:var(--shadow);display:flex;align-items:center;gap:.8rem;max-width:250px}
 .hero-art .note svg{width:30px;height:30px;flex:none}
 .hero-art .note b{display:block;font-family:var(--display);font-size:1.15rem;font-weight:600;line-height:1.2}
-.hero-art .note small{color:var(--muted);font-size:.78rem}
+.hero-art .note small{display:block;color:var(--muted);font-size:.82rem;line-height:1.45;text-wrap:balance}
 .shimmer{animation:shimmer 7s ease-in-out infinite}
 .shimmer:nth-child(2n){animation-delay:-2.4s;animation-duration:9s}
 .shimmer:nth-child(3n){animation-delay:-4.1s}
@@ -178,7 +180,7 @@ section.block{padding-block:6.5rem}
 .helps{list-style:none;margin:0;padding:0;columns:2;column-gap:2rem}
 .helps li{break-inside:avoid;padding:.6rem 0;border-bottom:1px solid var(--line);font-size:.96rem;color:var(--fg)}
 details.more{grid-column:1/-1;border-top:1px solid var(--line);padding-top:1.4rem;margin-top:1rem}
-details.more summary{cursor:pointer;list-style:none;font:500 .78rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold);display:inline-flex;gap:.6em;align-items:center}
+details.more summary{cursor:pointer;list-style:none;font:500 .78rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-text);display:inline-flex;gap:.6em;align-items:center}
 details.more summary::-webkit-details-marker{display:none}
 details.more summary::after{content:"+";font-size:1.1rem;line-height:1}
 details.more[open] summary::after{content:"\2013"}
@@ -196,9 +198,10 @@ details.more[open] summary::after{content:"\2013"}
 .price.lead .lead-cost b{font-family:var(--display);font-size:3rem;font-weight:500;line-height:1;color:var(--fg)}
 .price.lead .lead-cost span{color:var(--muted);font-size:.92rem;letter-spacing:.04em}
 .price.lead .btn{margin-top:.9rem}
-.price h3{min-height:2.2em}
-@media (max-width:1000px){.prices{grid-template-columns:1fr 1fr}.price.lead{grid-template-columns:1fr}.price.lead .lead-cost{justify-items:start;text-align:left}}
+.price:not(.lead) h3{min-height:2.2em}
+@media (max-width:1000px){.prices{grid-template-columns:1fr 1fr}.price:last-child{grid-column:1/-1}.price:last-child h3{min-height:0}.price.lead{grid-template-columns:1fr}.price.lead .lead-cost{justify-items:start;text-align:left}}
 .price{background:var(--surface);border-radius:22px;padding:2.2rem;display:grid;gap:.9rem;align-content:start}
+.price:not(.lead){grid-template-rows:auto auto 1fr auto;align-content:stretch}
 .price h3{font-size:1.5rem}
 .price p{color:var(--muted);font-size:.95rem}
 .rates{list-style:none;margin:0;padding:0;display:grid}
@@ -209,7 +212,7 @@ details.more[open] summary::after{content:"\2013"}
 .policy h3{font-size:1.6rem}
 .policy p{color:var(--muted);font-size:.95rem;margin-top:.6rem}
 .policy ul{margin:0;padding-left:1.1rem;color:var(--muted);display:grid;gap:.5rem;font-size:.96rem}
-@media (max-width:760px){.prices,.policy{grid-template-columns:1fr}.price,.policy{padding:1.5rem}.price h3{min-height:0}.rates li{padding:.5rem 0}}
+@media (max-width:760px){.prices,.policy{grid-template-columns:1fr}.price,.policy{padding:1.5rem}.price:not(.lead) h3{min-height:0}.price:not(.lead) p{display:none}.price:not(.lead){grid-template-rows:none}.rates li{padding:.35rem 0}}
 
 /* values */
 .values{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;max-width:980px;margin:0 auto}
@@ -238,9 +241,9 @@ details.more[open] summary::after{content:"\2013"}
 .side{background:var(--beige);border-radius:32px;padding:1.4rem 1.4rem 2rem;display:flex;flex-direction:column;gap:1.6rem;min-width:0}
 .side-info{flex:1;display:grid;align-content:center;justify-items:center;gap:1.6rem;text-align:center}
 .side-info img{width:64px;height:64px;border-radius:50%}
-.side .facts{justify-content:center;gap:1rem 1.8rem;padding:0}
-.side .facts small{font-size:.64rem;letter-spacing:.12em;max-width:9em;line-height:1.4}
-.side .facts div{justify-items:center}
+.side .facts{display:grid;grid-template-columns:repeat(3,1fr);align-items:start;gap:1rem 1.8rem;padding:0}
+.side .facts small{font-size:.72rem;letter-spacing:.06em;max-width:9em;line-height:1.4}
+.side .facts div{justify-items:center;gap:.4rem}
 .portrait{position:relative;max-width:100%;border-radius:26px;overflow:hidden;
   box-shadow:0 2px 0 rgba(255,255,255,.5) inset,0 1px 2px rgba(27,42,74,.18),0 14px 28px -12px rgba(27,42,74,.35),0 40px 70px -30px rgba(27,42,74,.5);
   transform:translateY(-6px)}
@@ -254,7 +257,7 @@ details.more[open] summary::after{content:"\2013"}
 .provider-copy .sub{font-family:var(--display);font-style:italic;font-size:1.35rem;color:var(--fg);line-height:1.35}
 .facts{display:flex;flex-wrap:wrap;gap:1.2rem 2.4rem;padding-block:.4rem}
 .facts div{display:grid;gap:.1rem}
-.facts b{font-family:var(--display);font-weight:500;font-size:2.1rem;line-height:1;color:var(--gold)}
+.facts b{font-family:var(--display);font-weight:500;font-size:2.1rem;line-height:1;color:var(--gold-text)}
 .facts small{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .provider-copy details.more{margin-top:.2rem}
 @media (max-width:900px){.provider{grid-template-columns:1fr;gap:2.6rem}.side{max-width:420px;justify-self:center;width:100%}.portrait{width:100%}}
@@ -262,7 +265,8 @@ details.more[open] summary::after{content:"\2013"}
 
 
 /* closing */
-.closing{background:var(--navy);color:var(--on-navy);position:relative;overflow:hidden}
+.closing{background:var(--navy);color:var(--on-navy);position:relative;overflow:hidden;overflow:clip}
+#request{scroll-margin-top:104px}
 .closing::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;background:radial-gradient(50% 60% at 50% 100%,rgba(212,176,98,.22),transparent 70%);pointer-events:none}
 .closing .wrap{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;padding-block:6.5rem;position:relative;align-items:center}
 .closing .script{font-size:clamp(2.4rem,5vw,3.8rem);color:var(--on-navy)}
@@ -274,7 +278,7 @@ form.req{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12)
 form.req h3{font-size:1.8rem;color:var(--on-navy)}
 .field{display:grid;gap:.4rem}
 .field label{font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--on-navy-muted);font-weight:500}
-.field input,.field select{width:100%;font:300 1rem var(--sans);color:var(--on-navy);background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.25);padding:.6rem 0;border-radius:0;transition:border-color .4s;color-scheme:dark}
+.field input,.field select{width:100%;font:400 1rem var(--sans);color:var(--on-navy);background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.25);padding:.6rem 0;border-radius:0;transition:border-color .4s;color-scheme:dark}
 .field select option{color:#1B2A4A}
 .field input:focus,.field select:focus{outline:none;border-color:#D4B062}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem}
@@ -290,6 +294,7 @@ form.req .btn{justify-self:start;margin-top:1.4rem}
 @media (prefers-reduced-motion:reduce){.glim::after{animation:none;display:none}}
 .done{display:grid;gap:.8rem;text-align:center;justify-items:center;padding-block:2rem}
 .done[hidden]{display:none}
+.closing .form-err{color:#F3C4C4;font-size:.92rem;margin-top:.4rem}
 .done svg{width:56px;height:56px}
 .done p{color:var(--on-navy-muted)}
 @media (max-width:900px){.closing .wrap{grid-template-columns:1fr;gap:3rem;padding-block:4.5rem}}
@@ -358,7 +363,7 @@ footer a:hover{color:var(--on-navy)}
   <section class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <p class="tag rv" style="--d:0">Whole-person care. Thoughtful psychiatry. A healthier path forward.</p>
+        <p class="tag rv" style="--d:0"><span><i>Whole-person care.</i> <i>Thoughtful psychiatry.</i> <i>A healthier path forward.</i></span></p>
         <h1 class="rv" style="--d:1">A place to feel <em>supported and understood.</em></h1>
         <p class="lede rv" style="--d:2">Personalized telehealth psychiatry for teens and adults across Texas, to help you find balance, healing, and a renewed sense of well-being.</p>
         <div class="cta-row rv" style="--d:4">
@@ -390,8 +395,8 @@ footer a:hover{color:var(--on-navy)}
             <rect width="400" height="300" fill="url(#sky)"/>
             <circle class="sun-glow" cx="200" cy="262" r="90" fill="url(#sun)"/>
             <circle cx="200" cy="268" r="16" fill="#FFF3D4"/>
-            <path d="M0 250 C20 232 34 236 48 226 C62 214 80 222 92 232 C104 240 118 236 132 246 C146 256 160 258 172 266 L172 300 L0 300Z" fill="#2E4258" opacity=".85"/>
-            <path d="M400 236 C384 222 368 228 352 216 C338 206 318 214 304 226 C290 238 274 236 260 248 C248 258 236 262 226 268 L226 300 L400 300Z" fill="#2E4258" opacity=".85"/>
+            <path d="M0 250 C20 232 34 236 48 226 C62 214 80 222 92 232 C104 240 118 236 132 246 C146 256 160 260 174 269 C182 274 188 279 194 284 L0 284Z" fill="#2E4258" opacity=".85"/>
+            <path d="M400 236 C384 222 368 228 352 216 C338 206 318 214 304 226 C290 238 274 236 260 248 C248 258 236 263 226 270 C218 275 212 279 206 284 L400 284Z" fill="#2E4258" opacity=".85"/>
             <path d="M0 270 C24 254 46 262 70 252 C96 242 118 258 142 266 C160 272 176 276 190 282 L190 300 L0 300Z" fill="#203349"/>
             <path d="M400 262 C376 248 352 258 330 248 C306 238 284 254 262 264 C244 272 226 278 210 282 L210 300 L400 300Z" fill="#203349"/>
             <rect y="282" width="400" height="218" fill="url(#water)"/>
@@ -406,7 +411,6 @@ footer a:hover{color:var(--on-navy)}
               <line class="shimmer" x1="270" y1="440" x2="350" y2="440" stroke-width="1.5"/>
               <line class="shimmer" x1="140" y1="466" x2="260" y2="466" stroke-width="2.6"/>
             </g>
-            <path d="M0 282 C30 290 60 286 90 290 C120 294 150 288 190 290" stroke="#203349" stroke-width="3" fill="none" opacity=".5"/>
           </svg>
           <div class="arch-frame"></div>
         </div>
@@ -670,13 +674,13 @@ footer a:hover{color:var(--on-navy)}
   </section>
 
 
-  <section class="closing" id="request">
+  <section class="closing" id="contact">
     <div class="wrap">
       <div>
         <p class="script rv">Compassionate Care; Lifelong Support</p>
         <hr class="rule rv" style="--d:1">
         <p class="rv" style="--d:2">Taking the first step toward mental wellness is an important investment in yourself. Call, email, or send a request, and we’ll be in touch.</p>
-        <div class="contact rv" id="contact" style="--d:3">
+        <div class="contact rv" style="--d:3">
           <span><b>Phone</b><a href="tel:+13465238558">(346) 523-8558</a></span>
           <span><b>Email</b><a href="mailto:mail@riverwellpsychiatry.com">mail@riverwellpsychiatry.com</a></span>
           <span><b>Visits</b>Telehealth only · Serving Texas</span>
@@ -684,7 +688,7 @@ footer a:hover{color:var(--on-navy)}
           <span><b>Mail</b>12320 Barker Cypress Rd, Suite 600-1021, Cypress, TX 77429</span>
         </div>
       </div>
-      <form class="req rv zoom" id="reqForm" style="--d:1" novalidate>
+      <form class="req rv zoom" id="request" style="--d:1" novalidate>
         <div id="formBody" style="display:grid;gap:1.1rem">
           <h3>Request an appointment</h3>
           <div class="two">
@@ -699,6 +703,7 @@ footer a:hover{color:var(--on-navy)}
               <input type="radio" id="w-other" name="who" value="other"><label for="w-other">Someone in my care</label>
             </div>
           </div>
+          <p class="form-err" id="formErr" role="alert" hidden>Please add your name and a valid email so we can reach you.</p>
           <button class="btn btn-gold glim" type="submit">Send request</button>
         </div>
         <div class="done" id="formDone" hidden>
@@ -764,12 +769,13 @@ footer a:hover{color:var(--on-navy)}
   document.querySelectorAll('.panel').forEach(function(p){ p.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')}); });
 
   // request form
-  var form=document.getElementById('reqForm');
+  var form=document.getElementById('request');
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var name=document.getElementById('f-name'), email=document.getElementById('f-email');
     var ok=true;
     [name,email].forEach(function(f){ var bad=!f.value.trim()||(f.type==='email'&&!/^\S+@\S+\.\S+$/.test(f.value)); f.style.borderColor=bad?'#E0A3A3':''; if(bad) ok=false; });
+    document.getElementById('formErr').hidden=ok;
     if(!ok){ (name.value.trim()?email:name).focus(); return; }
     var who=(form.querySelector('input[name=who]:checked')||{}).nextElementSibling;
     var phone=document.getElementById('f-phone').value.trim();
