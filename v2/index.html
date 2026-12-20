@@ -121,14 +121,18 @@ section.sec{padding-block:6rem;scroll-margin-top:70px}
 .acc .acc-head .price-hint{grid-column:2;grid-row:1/3;display:flex;align-items:center;gap:1rem;font-size:.88rem;color:var(--muted);white-space:nowrap}
 .acc .body{padding:0 2rem 2rem;display:grid;gap:1rem;color:var(--muted)}
 .acc .body h4{font-size:1.35rem;color:var(--ink);margin-top:.6rem}
-.points{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:.4rem 0}
-.points div{background:var(--bg);border-radius:16px;padding:1.2rem}
-.points b{display:block;color:var(--ink);font-weight:600;margin-bottom:.25rem}
-.points p{font-size:.93rem}
+.plain{list-style:none;margin:.2rem 0;padding:0;display:grid;gap:.55rem}
+.plain li{color:var(--muted)}
+.plain b{color:var(--ink);font-weight:600}
+.extra{display:grid;gap:1rem}
+.extra[hidden]{display:none}
+.see{justify-self:start;display:inline-flex;align-items:center;gap:.6rem;margin-top:.3rem;padding:.6em 1.1em .6em 1.3em;border-radius:999px;border:1.5px solid var(--deep);background:transparent;color:var(--deep);font:600 .95rem var(--sans);cursor:pointer;transition:background .25s,color .25s}
+.see i{font-style:normal;font-size:1.3rem;line-height:1;width:1em;text-align:center}
+.see:hover{background:var(--deep);color:var(--surface)}
 .helps{list-style:none;margin:.2rem 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1.5rem}
 .helps li{padding-left:1.3rem;position:relative;font-size:.96rem;color:var(--ink)}
 .helps li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--blue)}
-@media (max-width:700px){.acc .acc-head{grid-template-columns:1fr;padding:1.4rem}.acc .acc-head .price-hint{grid-column:1;grid-row:auto;justify-content:space-between;margin-top:.5rem}.acc .body{padding:0 1.4rem 1.5rem}.points,.helps{grid-template-columns:1fr}}
+@media (max-width:700px){.acc .acc-head{grid-template-columns:1fr;padding:1.4rem}.acc .acc-head .price-hint{grid-column:1;grid-row:auto;justify-content:space-between;margin-top:.5rem}.acc .body{padding:0 1.4rem 1.5rem}.helps{grid-template-columns:1fr}}
 
 /* who we care for */
 .care{background:var(--mist)}
@@ -168,11 +172,13 @@ section.sec{padding-block:6rem;scroll-margin-top:70px}
 
 /* about Sandi */
 .about-wrap{display:grid;grid-template-columns:.75fr 1.25fr;gap:4.5rem;align-items:stretch}
-.badge{background:var(--sand);border-radius:28px;padding:2rem;display:grid;gap:1.2rem;justify-items:center;align-content:center;text-align:center;align-self:stretch}
+.badge{background:var(--sand);border-radius:28px;padding:2rem;display:grid;gap:1.2rem;justify-items:center;align-content:start;grid-template-rows:auto auto 1fr;text-align:center;align-self:stretch}
 .badge img{width:min(100%,240px);height:auto;border-radius:20px}
 .badge dl{margin:0;display:grid;gap:.9rem;width:100%}
 .badge dl div{border-top:1px solid var(--line);padding-top:.8rem}
 .badge dt{font-family:var(--serif);font-size:2rem;line-height:1;color:var(--deep)}
+.slot{display:none;width:100%;min-height:220px;border:2px dashed var(--blue);border-radius:20px;place-items:center;color:var(--blue);font-weight:600;letter-spacing:.04em}
+.about-wrap.story-open .slot{display:grid}
 .badge dd{margin:.2rem 0 0;font-size:.82rem;color:var(--muted)}
 .about-copy{display:grid;gap:1.2rem}
 .about-copy h2{font-size:clamp(2.3rem,4.4vw,3.4rem)}
@@ -188,7 +194,7 @@ details.story summary::-webkit-details-marker{display:none}
 details.story summary::after{content:"\2192";transition:transform .3s}
 details.story[open] summary::after{transform:rotate(90deg)}
 details.story .more{display:grid;gap:1rem;margin-top:1rem}
-@media (max-width:880px){.about-wrap{grid-template-columns:1fr;gap:2.4rem}.badge{align-self:auto}.edu{grid-template-columns:1fr}}
+@media (max-width:880px){.about-wrap{grid-template-columns:1fr;gap:2.4rem}.badge{align-self:auto}.about-wrap.story-open .slot{display:none}.edu{grid-template-columns:1fr}}
 
 /* how to begin */
 .begin{background:var(--surface)}
@@ -318,33 +324,32 @@ footer a:hover{color:#fff}
         <article class="rv"><div class="acc-head"><h3>Psychiatric Evaluation</h3><span class="tagline">Understanding You. Your Health. Your Path Forward.</span><span class="price-hint">60 min · $250</span></div>
           <div class="body">
             <p>A comprehensive psychiatric evaluation is the first step toward understanding your mental health needs and developing a personalized treatment plan. We take the time to understand you as a whole person, not simply your symptoms or diagnosis.</p>
-            <div class="points">
-              <div><b>Comprehensive Assessment</b><p>Your mental, emotional, medical, and psychosocial health.</p></div>
-              <div><b>Integrative Perspective</b><p>How mental wellness, physical health, and lifestyle connect.</p></div>
-              <div><b>Personalized Treatment</b><p>A plan built around your needs and goals.</p></div>
-            </div>
+            <div class="extra" id="more-1" hidden>
+            <ul class="plain"><li><b>Comprehensive Assessment.</b> Your mental, emotional, medical, and psychosocial health.</li><li><b>Integrative Perspective.</b> How mental wellness, physical health, and lifestyle connect.</li><li><b>Personalized Treatment.</b> A plan built around your needs and goals.</li></ul>
             <p>Your evaluation explores your current concerns, mental health history, medical background, life experiences, and the factors that may influence your well-being. When clinically appropriate, we consider sleep, stress, nutrition, hormonal changes, medications, medical conditions, and lifestyle.</p>
             <h4>Your Care, Your Voice, Your Journey</h4>
             <p>The best treatment decisions are made collaboratively. You will have the opportunity to ask questions, share your concerns, discuss your preferences, and actively participate in decisions about your care.</p>
             <p>At Riverwell Psychiatry, your story matters. Your health matters. And your path to wellness begins with being heard.</p>
+            </div>
+            <button class="see" type="button" aria-expanded="false" aria-controls="more-1"><span>See more</span><i aria-hidden="true">+</i></button>
           </div>
         </article>
         <article class="rv"><div class="acc-head"><h3>Medication Management</h3><span class="tagline">Thoughtful Treatment. Personalized Care. Ongoing Support.</span><span class="price-hint">20–45 min · from $100</span></div>
           <div class="body">
             <p>The careful evaluation, selection, prescribing, and monitoring of medications used to treat mental health conditions, with an emphasis on individualized treatment, clinical expertise, and ongoing collaboration.</p>
-            <div class="points">
-              <div><b>Evidence-Based Prescribing</b><p>Guided by clinical assessment, current evidence, and your needs.</p></div>
-              <div><b>Continuous Monitoring</b><p>Ongoing review of effectiveness, safety, and tolerability.</p></div>
-              <div><b>Individualized Treatment</b><p>Decisions that respect your history, preferences, and goals.</p></div>
-            </div>
+            <div class="extra" id="more-2" hidden>
+            <ul class="plain"><li><b>Evidence-Based Prescribing.</b> Guided by clinical assessment, current evidence, and your needs.</li><li><b>Continuous Monitoring.</b> Ongoing review of effectiveness, safety, and tolerability.</li><li><b>Individualized Treatment.</b> Decisions that respect your history, preferences, and goals.</li></ul>
             <h4>An Integrative Approach</h4>
             <p>Mental health is influenced by more than brain chemistry alone. Physical health, sleep, nutrition, stress, hormonal changes, medical conditions, and life experiences all play a part. When appropriate, we add lifestyle and wellness recommendations and coordinate with your other healthcare professionals.</p>
             <p>Medication is not always the only answer, nor is it necessarily required for every individual. We explore appropriate options and make informed decisions together, in a supportive, judgment-free environment.</p>
+            </div>
+            <button class="see" type="button" aria-expanded="false" aria-controls="more-2"><span>See more</span><i aria-hidden="true">+</i></button>
           </div>
         </article>
         <article class="rv"><div class="acc-head"><h3>Psychotherapy &amp; Supportive Therapy</h3><span class="tagline">Understanding Your Story. Building Resilience. Supporting Emotional Wellness.</span><span class="price-hint">30–60 min · from $100</span></div>
           <div class="body">
             <p>A supportive and confidential space to explore challenges, develop healthier coping strategies, gain insight, and work toward meaningful personal growth. Every individual has a unique story, and we strive to create a compassionate, nonjudgmental space to tell it.</p>
+            <div class="extra" id="more-3" hidden>
             <h4>Therapy may help with</h4>
             <ul class="helps">
               <li>Anxiety, excessive worry, and persistent stress</li>
@@ -359,6 +364,8 @@ footer a:hover{color:#fff}
             </ul>
             <h4>Our Therapeutic Approach</h4>
             <p>Therapy at Riverwell is shaped around you. We draw on evidence-based, supportive approaches and choose them together, based on your goals, your pace, and what feels right for you. Therapy can stand on its own or work alongside medication management, so your care stays connected in one place.</p>
+            </div>
+            <button class="see" type="button" aria-expanded="false" aria-controls="more-3"><span>See more</span><i aria-hidden="true">+</i></button>
           </div>
         </article>
       </div>
@@ -416,6 +423,7 @@ footer a:hover{color:#fff}
           <div><dt>7</dt><dd>years of advanced practice</dd></div>
           <div><dt>2</dt><dd>board certifications</dd></div>
         </dl>
+        <div class="slot" aria-hidden="true"><span>Your picture here</span></div>
       </aside>
       <div class="about-copy">
         <span class="kicker rv">Meet your provider</span>
@@ -430,7 +438,7 @@ footer a:hover{color:#fff}
           <div><b>PMHNP</b>Purdue University</div>
         </div>
         <details class="story rv" style="--d:4">
-          <summary>Read Sandi’s full story</summary>
+          <summary>Read Sandi’s story</summary>
           <div class="more">
             <p>With 23 years of nursing experience and seven years of advanced practice experience, my professional journey has given me a deep appreciation for the complexities of human health and the many factors that influence overall well-being. These experiences shaped my understanding of the relationship between physical and mental health and strengthened my commitment to compassionate, patient- and family-centered care.</p>
             <p>My passion for psychiatry grew from recognizing that health extends far beyond the physical symptoms we see and treat. I founded Riverwell Psychiatry with a vision of providing thoughtful, individualized, and evidence-based psychiatric care that embraces the principles of integrative mental health. Mental wellness is influenced by many interconnected factors, including physical health, life experiences, stress, sleep, nutrition, hormonal changes, and overall lifestyle.</p>
@@ -520,7 +528,13 @@ footer a:hover{color:#fff}
     setTimeout(function(){ items.forEach(function(el){ el.classList.add('in'); }); },4000);
   }
   // opening a service reveals anything inside it
-  document.querySelectorAll('details.story').forEach(function(d){ d.addEventListener('toggle',function(){ d.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')}); }); });
+  document.querySelectorAll('.see').forEach(function(b){ b.addEventListener('click',function(){
+    var box=document.getElementById(b.getAttribute('aria-controls')), open=box.hidden;
+    box.hidden=!open; b.setAttribute('aria-expanded',String(open));
+    b.querySelector('span').textContent=open?'Minimize':'See more'; b.querySelector('i').textContent=open?'\u2212':'+';
+    if(!open){ var c=b.closest('article'); if(c.getBoundingClientRect().top<0) c.scrollIntoView({block:'start'}); }
+  }); });
+  document.querySelectorAll('details.story').forEach(function(d){ d.addEventListener('toggle',function(){ var w=d.closest('.about-wrap'); if(w) w.classList.toggle('story-open',d.open); d.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')}); }); });
 
   var b=document.getElementById('burger'), sh=document.getElementById('sheet');
   b.addEventListener('click',function(){ var open=sh.hidden; sh.hidden=!open; b.setAttribute('aria-expanded',String(open)); b.textContent=open?'Close':'Menu'; });

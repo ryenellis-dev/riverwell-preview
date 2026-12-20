@@ -96,7 +96,7 @@ li.ph{border-bottom:1px solid var(--line)}
 .hero-copy{display:grid;gap:1.6rem;min-width:0}
 .hero h1{font-size:clamp(2.6rem,5.6vw,4.6rem);font-weight:500}
 .hero h1 em{font-style:italic;font-weight:400}
-.hero .tag{display:flex;align-items:center;gap:.9rem;font-family:var(--display);font-style:italic;font-size:clamp(1.2rem,1.8vw,1.4rem);color:var(--fg)}
+.hero .tag{display:flex;align-items:center;gap:.9rem;text-wrap:balance;font-family:var(--display);font-style:italic;font-size:clamp(1.2rem,1.8vw,1.4rem);color:var(--fg)}
 .hero .tag::before{content:"";width:40px;height:1px;background:var(--gold);flex:none}
 .hero p.lede{font-size:1.12rem;color:var(--muted);max-width:30em}
 .cta-row{display:flex;flex-wrap:wrap;gap:.9rem}
@@ -143,7 +143,7 @@ section.block{padding-block:6.5rem}
 /* who we care for */
 .care{background:var(--beige)}
 .care-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:5rem;align-items:start}
-.care-intro{display:grid;gap:1.2rem;position:sticky;top:120px}
+.care-intro{display:grid;gap:1.2rem;align-content:start}
 .care-intro h2{font-size:clamp(2.1rem,4vw,3.2rem)}
 .care-intro p{color:var(--muted);font-size:1.05rem}
 .cond-row{display:grid;grid-template-columns:10.5rem 1fr;gap:1.8rem;padding-block:2rem;border-top:1px solid var(--line)}
@@ -189,9 +189,17 @@ details.more[open] summary::after{content:"\2013"}
 
 /* pricing */
 .price-sec{background:var(--beige)}
-.prices{display:grid;grid-template-columns:repeat(2,1fr);gap:1.4rem}
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.price.lead{grid-column:1/-1;grid-template-columns:1.4fr .6fr;align-items:center;gap:.9rem 3rem}
+.price.lead .lead-copy{display:grid;gap:.9rem}
+.price.lead .lead-cost{display:grid;justify-items:end;gap:.2rem;text-align:right}
+.price.lead .lead-cost b{font-family:var(--display);font-size:3rem;font-weight:500;line-height:1;color:var(--fg)}
+.price.lead .lead-cost span{color:var(--muted);font-size:.92rem;letter-spacing:.04em}
+.price.lead .btn{margin-top:.9rem}
+.price h3{min-height:2.2em}
+@media (max-width:1000px){.prices{grid-template-columns:1fr 1fr}.price.lead{grid-template-columns:1fr}.price.lead .lead-cost{justify-items:start;text-align:left}}
 .price{background:var(--surface);border-radius:22px;padding:2.2rem;display:grid;gap:.9rem;align-content:start}
-.price h3{font-size:1.6rem}
+.price h3{font-size:1.5rem}
 .price p{color:var(--muted);font-size:.95rem}
 .rates{list-style:none;margin:0;padding:0;display:grid}
 .rates li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.7rem 0;border-top:1px solid var(--line)}
@@ -201,7 +209,7 @@ details.more[open] summary::after{content:"\2013"}
 .policy h3{font-size:1.6rem}
 .policy p{color:var(--muted);font-size:.95rem;margin-top:.6rem}
 .policy ul{margin:0;padding-left:1.1rem;color:var(--muted);display:grid;gap:.5rem;font-size:.96rem}
-@media (max-width:760px){.prices,.policy{grid-template-columns:1fr}.price,.policy{padding:1.7rem}}
+@media (max-width:760px){.prices,.policy{grid-template-columns:1fr}.price,.policy{padding:1.5rem}.price h3{min-height:0}.rates li{padding:.5rem 0}}
 
 /* values */
 .values{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;max-width:980px;margin:0 auto}
@@ -216,7 +224,7 @@ details.more[open] summary::after{content:"\2013"}
 .steps-sec{background:var(--surface)}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4rem;counter-reset:step;position:relative}
 .steps::before{content:"";position:absolute;top:30px;left:16%;right:16%;height:1px;background:linear-gradient(90deg,transparent,var(--gold-soft),transparent)}
-.step{display:grid;gap:.8rem;justify-items:center;text-align:center;position:relative}
+.step{display:grid;gap:.8rem;justify-items:center;align-content:start;text-align:center;position:relative}
 .step .num{width:60px;height:60px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font-family:var(--display);font-size:1.6rem;background:var(--surface);color:var(--gold)}
 .step h3{font-size:1.6rem;margin-top:.4rem}
 .step p{color:var(--muted);max-width:18em;font-size:.97rem}
@@ -550,11 +558,13 @@ footer a:hover{color:var(--on-navy)}
         <p class="rv" style="--d:2">Riverwell Psychiatry is a self-pay practice. All appointments are secure telehealth visits.</p>
       </div>
       <div class="prices">
-        <div class="price rv" style="--d:0">
-          <span class="eyebrow">Start here</span>
-          <h3>Initial Psychiatric Evaluation</h3>
-          <p>A review of your medical and psychiatric history, current symptoms, diagnostic assessment, and individualized treatment recommendations.</p>
-          <ul class="rates"><li><span>60 minutes</span><b>$250</b></li></ul>
+        <div class="price lead rv" style="--d:0">
+          <div class="lead-copy">
+            <span class="eyebrow">Start here</span>
+            <h3>Initial Psychiatric Evaluation</h3>
+            <p>A review of your medical and psychiatric history, current symptoms, diagnostic assessment, and individualized treatment recommendations.</p>
+          </div>
+          <div class="lead-cost"><b>$250</b><span>60 minutes</span><a class="btn btn-primary" href="#request">Request an evaluation</a></div>
         </div>
         <div class="price rv" style="--d:1">
           <span class="eyebrow">Ongoing care</span>
@@ -562,13 +572,13 @@ footer a:hover{color:var(--on-navy)}
           <p>Monitoring symptoms, evaluating treatment, reviewing medications, addressing side effects, and adjusting when clinically appropriate.</p>
           <ul class="rates"><li><span>20 minutes</span><b>$100</b></li><li><span>30 minutes</span><b>$125</b></li><li><span>45 minutes</span><b>$165</b></li></ul>
         </div>
-        <div class="price rv" style="--d:0">
+        <div class="price rv" style="--d:2">
           <span class="eyebrow">Therapy</span>
           <h3>Individual Psychotherapy</h3>
           <p>A supportive space to explore emotional challenges, build healthier coping strategies, manage stress, and grow.</p>
           <ul class="rates"><li><span>30 minutes</span><b>$100</b></li><li><span>45 minutes</span><b>$150</b></li><li><span>60 minutes</span><b>$190</b></li></ul>
         </div>
-        <div class="price rv" style="--d:1">
+        <div class="price rv" style="--d:3">
           <span class="eyebrow">Combined</span>
           <h3>Medication Management with Psychotherapy</h3>
           <p>Medication needs and therapeutic goals addressed in the same visit, when clinically appropriate.</p>
