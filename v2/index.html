@@ -113,15 +113,12 @@ section.sec{padding-block:6rem;scroll-margin-top:70px}
 
 /* services accordion */
 .acc{display:grid;gap:1rem;max-width:900px;margin:0 auto}
-.acc details{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:box-shadow .4s var(--ease)}
-.acc details[open]{box-shadow:var(--shadow)}
-.acc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:.3rem 1.5rem;align-items:center;padding:1.7rem 2rem}
-.acc summary::-webkit-details-marker{display:none}
-.acc summary h3{font-size:clamp(1.5rem,2.6vw,1.95rem)}
-.acc summary .tagline{grid-column:1;color:var(--blue);font-size:.98rem}
-.acc summary .price-hint{grid-column:2;grid-row:1/3;display:flex;align-items:center;gap:1rem;font-size:.88rem;color:var(--muted);white-space:nowrap}
-.acc summary .price-hint::after{content:"+";display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--mist);color:var(--deep);font-size:1.3rem;transition:transform .4s var(--ease)}
-.acc details[open] .price-hint::after{transform:rotate(45deg)}
+.acc article{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:box-shadow .4s var(--ease)}
+.acc article{box-shadow:var(--shadow)}
+.acc .acc-head{display:grid;grid-template-columns:1fr auto;gap:.3rem 1.5rem;align-items:center;padding:1.7rem 2rem}
+.acc .acc-head h3{font-size:clamp(1.5rem,2.6vw,1.95rem)}
+.acc .acc-head .tagline{grid-column:1;color:var(--blue);font-size:.98rem}
+.acc .acc-head .price-hint{grid-column:2;grid-row:1/3;display:flex;align-items:center;gap:1rem;font-size:.88rem;color:var(--muted);white-space:nowrap}
 .acc .body{padding:0 2rem 2rem;display:grid;gap:1rem;color:var(--muted)}
 .acc .body h4{font-size:1.35rem;color:var(--ink);margin-top:.6rem}
 .points{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:.4rem 0}
@@ -131,7 +128,7 @@ section.sec{padding-block:6rem;scroll-margin-top:70px}
 .helps{list-style:none;margin:.2rem 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1.5rem}
 .helps li{padding-left:1.3rem;position:relative;font-size:.96rem;color:var(--ink)}
 .helps li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--blue)}
-@media (max-width:700px){.acc summary{grid-template-columns:1fr;padding:1.4rem}.acc summary .price-hint{grid-column:1;grid-row:auto;justify-content:space-between;margin-top:.5rem}.acc .body{padding:0 1.4rem 1.5rem}.points,.helps{grid-template-columns:1fr}}
+@media (max-width:700px){.acc .acc-head{grid-template-columns:1fr;padding:1.4rem}.acc .acc-head .price-hint{grid-column:1;grid-row:auto;justify-content:space-between;margin-top:.5rem}.acc .body{padding:0 1.4rem 1.5rem}.points,.helps{grid-template-columns:1fr}}
 
 /* who we care for */
 .care{background:var(--mist)}
@@ -170,8 +167,8 @@ section.sec{padding-block:6rem;scroll-margin-top:70px}
 }
 
 /* about Sandi */
-.about-wrap{display:grid;grid-template-columns:.75fr 1.25fr;gap:4.5rem;align-items:start}
-.badge{background:var(--sand);border-radius:28px;padding:2rem;display:grid;gap:1.2rem;justify-items:center;text-align:center;position:sticky;top:110px}
+.about-wrap{display:grid;grid-template-columns:.75fr 1.25fr;gap:4.5rem;align-items:stretch}
+.badge{background:var(--sand);border-radius:28px;padding:2rem;display:grid;gap:1.2rem;justify-items:center;align-content:center;text-align:center;align-self:stretch}
 .badge img{width:min(100%,240px);height:auto;border-radius:20px}
 .badge dl{margin:0;display:grid;gap:.9rem;width:100%}
 .badge dl div{border-top:1px solid var(--line);padding-top:.8rem}
@@ -191,7 +188,7 @@ details.story summary::-webkit-details-marker{display:none}
 details.story summary::after{content:"\2192";transition:transform .3s}
 details.story[open] summary::after{transform:rotate(90deg)}
 details.story .more{display:grid;gap:1rem;margin-top:1rem}
-@media (max-width:880px){.about-wrap{grid-template-columns:1fr;gap:2.4rem}.badge{position:static}.edu{grid-template-columns:1fr}}
+@media (max-width:880px){.about-wrap{grid-template-columns:1fr;gap:2.4rem}.badge{align-self:auto}.edu{grid-template-columns:1fr}}
 
 /* how to begin */
 .begin{background:var(--surface)}
@@ -225,7 +222,11 @@ form.req .note{font-size:.86rem;color:var(--muted)}
 .seg label{padding:.55em 1em;border:1px solid var(--line);border-radius:12px;cursor:pointer;font-size:.92rem;color:var(--muted);background:var(--bg)}
 .seg input:checked + label{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
 .seg input:focus-visible + label{outline:2px solid var(--blue);outline-offset:2px}
-form.req .btn{justify-self:start}
+form.req .btn{justify-self:start;margin-top:1rem}
+.glim{position:relative;overflow:hidden;box-shadow:0 10px 24px -12px rgba(46,74,107,.7)}
+.glim::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:glim 3.6s ease-in-out infinite}
+@keyframes glim{0%,55%{left:-60%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.glim::after{animation:none;display:none}}
 .done{display:grid;gap:.6rem;text-align:center;justify-items:center;padding-block:1.5rem}
 .done[hidden]{display:none}
 .done p{color:var(--muted)}
@@ -269,13 +270,13 @@ footer a:hover{color:#fff}
   <div class="wrap">
     <a class="brand" href="#top" aria-label="Riverwell Psychiatry home"><img src="../assets/riverwell-mark.png" alt=""><span><b>Riverwell</b><small>Psychiatry</small></span></a>
     <nav class="menu" aria-label="Main">
-      <a href="#services">Services</a><a href="#care">Who we help</a><a href="#pricing">Pricing</a><a href="#about">About Sandi</a>
+      <a href="#services">Services</a><a href="#care">Who we help</a><a href="#pricing">Pricing</a><a href="#about">About Sandi</a><a href="#contact">Contact</a>
       <a class="btn btn-primary" href="#contact">Request an appointment</a>
     </nav>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="sheet">Menu</button>
   </div>
   <div class="sheet" id="sheet" hidden><div class="wrap">
-    <a href="#services">Services</a><a href="#care">Who we help</a><a href="#pricing">Pricing</a><a href="#about">About Sandi</a><a href="#begin">How to begin</a>
+    <a href="#services">Services</a><a href="#care">Who we help</a><a href="#pricing">Pricing</a><a href="#about">About Sandi</a><a href="#begin">How to begin</a><a href="#contact">Contact</a>
     <a class="btn btn-primary" href="#contact">Request an appointment</a>
   </div></div>
 </header>
@@ -311,11 +312,10 @@ footer a:hover{color:#fff}
       <div class="sec-head center">
         <span class="kicker rv">Services</span>
         <h2 class="rv" style="--d:1">You are more than your diagnosis</h2>
-        <p class="rv" style="--d:2">Open any service to learn what to expect.</p>
+        <p class="rv" style="--d:2">What to expect from each kind of visit.</p>
       </div>
       <div class="acc">
-        <details class="rv" open>
-          <summary><h3>Psychiatric Evaluation</h3><span class="tagline">Understanding You. Your Health. Your Path Forward.</span><span class="price-hint">60 min · $250</span></summary>
+        <article class="rv"><div class="acc-head"><h3>Psychiatric Evaluation</h3><span class="tagline">Understanding You. Your Health. Your Path Forward.</span><span class="price-hint">60 min · $250</span></div>
           <div class="body">
             <p>A comprehensive psychiatric evaluation is the first step toward understanding your mental health needs and developing a personalized treatment plan. We take the time to understand you as a whole person, not simply your symptoms or diagnosis.</p>
             <div class="points">
@@ -328,9 +328,8 @@ footer a:hover{color:#fff}
             <p>The best treatment decisions are made collaboratively. You will have the opportunity to ask questions, share your concerns, discuss your preferences, and actively participate in decisions about your care.</p>
             <p>At Riverwell Psychiatry, your story matters. Your health matters. And your path to wellness begins with being heard.</p>
           </div>
-        </details>
-        <details class="rv">
-          <summary><h3>Medication Management</h3><span class="tagline">Thoughtful Treatment. Personalized Care. Ongoing Support.</span><span class="price-hint">20–45 min · from $100</span></summary>
+        </article>
+        <article class="rv"><div class="acc-head"><h3>Medication Management</h3><span class="tagline">Thoughtful Treatment. Personalized Care. Ongoing Support.</span><span class="price-hint">20–45 min · from $100</span></div>
           <div class="body">
             <p>The careful evaluation, selection, prescribing, and monitoring of medications used to treat mental health conditions, with an emphasis on individualized treatment, clinical expertise, and ongoing collaboration.</p>
             <div class="points">
@@ -342,9 +341,8 @@ footer a:hover{color:#fff}
             <p>Mental health is influenced by more than brain chemistry alone. Physical health, sleep, nutrition, stress, hormonal changes, medical conditions, and life experiences all play a part. When appropriate, we add lifestyle and wellness recommendations and coordinate with your other healthcare professionals.</p>
             <p>Medication is not always the only answer, nor is it necessarily required for every individual. We explore appropriate options and make informed decisions together, in a supportive, judgment-free environment.</p>
           </div>
-        </details>
-        <details class="rv">
-          <summary><h3>Psychotherapy &amp; Supportive Therapy</h3><span class="tagline">Understanding Your Story. Building Resilience. Supporting Emotional Wellness.</span><span class="price-hint">30–60 min · from $100</span></summary>
+        </article>
+        <article class="rv"><div class="acc-head"><h3>Psychotherapy &amp; Supportive Therapy</h3><span class="tagline">Understanding Your Story. Building Resilience. Supporting Emotional Wellness.</span><span class="price-hint">30–60 min · from $100</span></div>
           <div class="body">
             <p>A supportive and confidential space to explore challenges, develop healthier coping strategies, gain insight, and work toward meaningful personal growth. Every individual has a unique story, and we strive to create a compassionate, nonjudgmental space to tell it.</p>
             <h4>Therapy may help with</h4>
@@ -360,7 +358,7 @@ footer a:hover{color:#fff}
               <li>Stress management and personal growth</li>
             </ul>
           </div>
-        </details>
+        </article>
       </div>
     </div>
   </section>
@@ -368,7 +366,7 @@ footer a:hover{color:#fff}
   <section class="sec care" id="care">
     <div class="wrap care-wrap">
       <div class="sec-head" style="margin-bottom:0">
-        <span class="kicker rv">Who we help</span>
+        <span class="kicker rv">We help</span>
         <h2 class="rv" style="--d:1">Teens and adults, in partnership with families</h2>
         <p class="rv" style="--d:2">From mood and anxiety disorders to complex behavioral concerns. Families help us understand each patient’s history and the signs seen at home through the years.</p>
       </div>
@@ -486,7 +484,7 @@ footer a:hover{color:#fff}
               <input type="radio" id="w-other" name="who" value="other"><label for="w-other">Someone in my care</label>
             </div>
           </div>
-          <button class="btn btn-primary" type="submit">Send request</button>
+          <button class="btn btn-primary glim" type="submit">Send request</button>
         </div>
         <div class="done" id="formDone" hidden>
           <h3>Thank you</h3>
@@ -520,7 +518,7 @@ footer a:hover{color:#fff}
     setTimeout(function(){ items.forEach(function(el){ el.classList.add('in'); }); },4000);
   }
   // opening a service reveals anything inside it
-  document.querySelectorAll('.acc details,details.story').forEach(function(d){ d.addEventListener('toggle',function(){ d.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')}); }); });
+  document.querySelectorAll('details.story').forEach(function(d){ d.addEventListener('toggle',function(){ d.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')}); }); });
 
   var b=document.getElementById('burger'), sh=document.getElementById('sheet');
   b.addEventListener('click',function(){ var open=sh.hidden; sh.hidden=!open; b.setAttribute('aria-expanded',String(open)); b.textContent=open?'Close':'Menu'; });
