@@ -226,14 +226,20 @@ details.more[open] summary::after{content:"\2013"}
 @media (max-width:760px){.steps,.steps.two-up{grid-template-columns:1fr;gap:2.6rem}.steps::before{display:none}}
 
 /* provider */
-.provider{display:grid;grid-template-columns:.8fr 1.2fr;gap:5rem;align-items:start}
+.provider{display:grid;grid-template-columns:.8fr 1.2fr;gap:5rem;align-items:stretch}
+.side{background:var(--beige);border-radius:32px;padding:1.4rem 1.4rem 2rem;display:flex;flex-direction:column;gap:1.6rem;min-width:0}
+.side-info{flex:1;display:grid;align-content:center;justify-items:center;gap:1.6rem;text-align:center}
+.side-info img{width:64px;height:64px;border-radius:50%}
+.side .facts{justify-content:center;gap:1rem 1.8rem;padding:0}
+.side .facts small{font-size:.64rem;letter-spacing:.12em;max-width:9em;line-height:1.4}
+.side .facts div{justify-items:center}
 .portrait{position:relative;max-width:100%;border-radius:26px;overflow:hidden;
   box-shadow:0 2px 0 rgba(255,255,255,.5) inset,0 1px 2px rgba(27,42,74,.18),0 14px 28px -12px rgba(27,42,74,.35),0 40px 70px -30px rgba(27,42,74,.5);
   transform:translateY(-6px)}
 .portrait img{display:block;width:100%;height:auto}
 .portrait::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
   box-shadow:inset 0 2px 1px rgba(255,255,255,.45),inset 0 -3px 6px rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.18)}
-.provider-copy{display:grid;gap:1.3rem;min-width:0}
+.provider-copy{display:grid;gap:1.3rem;min-width:0;align-content:center}
 .provider-copy h2{font-size:clamp(2.2rem,4vw,3.2rem)}
 .provider-copy .role{font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:var(--blue);font-weight:500}
 .provider-copy p{color:var(--muted)}
@@ -243,7 +249,7 @@ details.more[open] summary::after{content:"\2013"}
 .facts b{font-family:var(--display);font-weight:500;font-size:2.1rem;line-height:1;color:var(--gold)}
 .facts small{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
 .provider-copy details.more{margin-top:.2rem}
-@media (max-width:900px){.provider{grid-template-columns:1fr;gap:2.6rem}.portrait{max-width:340px;justify-self:center;width:100%}}
+@media (max-width:900px){.provider{grid-template-columns:1fr;gap:2.6rem}.side{max-width:420px;justify-self:center;width:100%}.portrait{width:100%}}
 .js .portrait.rv.in{transform:translateY(-6px)}
 
 
@@ -269,7 +275,11 @@ form.req h3{font-size:1.8rem;color:var(--on-navy)}
 .toggle label{font-size:.82rem;letter-spacing:.06em;text-transform:none;padding:.55em 1.1em;border:1px solid rgba(255,255,255,.25);border-radius:999px;cursor:pointer;color:var(--on-navy-muted);transition:all .4s}
 .toggle input:checked + label{border-color:#D4B062;color:#13203A;background:#D4B062}
 .toggle input:focus-visible + label{outline:2px solid #D4B062;outline-offset:2px}
-form.req .btn{justify-self:start;margin-top:.4rem}
+form.req .btn{justify-self:start;margin-top:1.4rem}
+.glim{position:relative;overflow:hidden;box-shadow:0 10px 26px -10px rgba(212,176,98,.75)}
+.glim::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:glim 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes glim{0%,55%{left:-60%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.glim::after{animation:none;display:none}}
 .done{display:grid;gap:.8rem;text-align:center;justify-items:center;padding-block:2rem}
 .done[hidden]{display:none}
 .done svg{width:56px;height:56px}
@@ -318,6 +328,7 @@ footer a:hover{color:var(--on-navy)}
       <a href="#services">Services</a>
       <a href="#pricing">Pricing</a>
       <a href="#provider">About</a>
+      <a href="#contact">Contact</a>
       <a class="btn btn-primary" href="#request">Request appointment</a>
     </nav>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer">Menu</button>
@@ -329,6 +340,7 @@ footer a:hover{color:var(--on-navy)}
       <a href="#pricing">Pricing</a>
       <a href="#provider">About</a>
       <a href="#start">Getting started</a>
+      <a href="#contact">Contact</a>
       <a class="btn btn-primary" href="#request">Request appointment</a>
     </div>
   </div>
@@ -409,7 +421,7 @@ footer a:hover{color:var(--on-navy)}
   <section class="block care" id="care">
     <div class="wrap care-grid">
       <div class="care-intro">
-        <span class="eyebrow rv">Who we care for</span>
+        <span class="eyebrow rv">We help</span>
         <h2 class="rv" style="--d:1">Teens and adults, in partnership with families.</h2>
         <hr class="rule rv" style="--d:2">
         <p class="rv" style="--d:3">From mood and anxiety disorders to complex behavioral concerns, care starts with understanding the whole person, and the people who know them best.</p>
@@ -611,17 +623,22 @@ footer a:hover{color:var(--on-navy)}
 
   <section class="block" id="provider">
     <div class="wrap provider">
-      <div class="portrait rv zoom"><img src="assets/sandi-ndlovu.webp" alt="Sandi Ndlovu, PMHNP-BC, AGACNP-BC, founder of Riverwell Psychiatry" width="1167" height="1348" loading="lazy"></div>
+      <div class="side rv">
+        <div class="portrait zoom"><img src="assets/sandi-ndlovu.webp" alt="Sandi Ndlovu, PMHNP-BC, AGACNP-BC, founder of Riverwell Psychiatry" width="1167" height="1348" loading="lazy"></div>
+        <div class="side-info">
+          <img src="assets/riverwell-mark.png" alt="" width="84" height="84" loading="lazy">
+          <div class="facts">
+            <div><b>23</b><small>Years in nursing</small></div>
+            <div><b>7</b><small>Years in advanced practice</small></div>
+            <div><b>2</b><small>Board certifications</small></div>
+          </div>
+        </div>
+      </div>
       <div class="provider-copy">
         <span class="eyebrow rv">Meet your provider</span>
         <h2 class="rv" style="--d:1">Sandi Ndlovu</h2>
         <span class="role rv" style="--d:2">PMHNP-BC · AGACNP-BC · Founder</span>
         <p class="sub rv" style="--d:3">Compassionate Care. A Whole-Person Approach.</p>
-        <div class="facts rv" style="--d:3">
-          <div><b>23</b><small>Years in nursing</small></div>
-          <div><b>7</b><small>Years in advanced practice</small></div>
-          <div><b>2</b><small>Board certifications</small></div>
-        </div>
         <p class="rv" style="--d:4">I believe meaningful mental health care begins with seeing the whole person, not simply treating a diagnosis. Our emotional, psychological, and physical health are deeply interconnected, and each deserves thoughtful attention.</p>
         <p class="rv" style="--d:4">As a dual board-certified Nurse Practitioner in Psychiatric-Mental Health and Adult-Gerontology Acute Care, I bring a broad and comprehensive clinical perspective to patient care.</p>
         <details class="more rv" style="--d:5">
@@ -649,7 +666,7 @@ footer a:hover{color:var(--on-navy)}
         <p class="script rv">Compassionate Care; Lifelong Support</p>
         <hr class="rule rv" style="--d:1">
         <p class="rv" style="--d:2">Taking the first step toward mental wellness is an important investment in yourself. Call, email, or send a request, and we’ll be in touch.</p>
-        <div class="contact rv" style="--d:3">
+        <div class="contact rv" id="contact" style="--d:3">
           <span><b>Phone</b><a href="tel:+13465238558">(346) 523-8558</a></span>
           <span><b>Email</b><a href="mailto:mail@riverwellpsychiatry.com">mail@riverwellpsychiatry.com</a></span>
           <span><b>Visits</b>Telehealth only · Serving Texas</span>
@@ -672,7 +689,7 @@ footer a:hover{color:var(--on-navy)}
               <input type="radio" id="w-other" name="who" value="other"><label for="w-other">Someone in my care</label>
             </div>
           </div>
-          <button class="btn btn-gold" type="submit">Send request</button>
+          <button class="btn btn-gold glim" type="submit">Send request</button>
         </div>
         <div class="done" id="formDone" hidden>
           <svg viewBox="0 0 56 56" fill="none" stroke="#D4B062" stroke-width="1.6"><circle cx="28" cy="28" r="26"/><path d="M18 29l7 7 13-15" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -688,7 +705,7 @@ footer a:hover{color:var(--on-navy)}
 <footer>
   <div class="wrap">
     <div><span class="brand-name">RIVERWELL</span> <span style="letter-spacing:.3em;font-size:.7rem">PSYCHIATRY</span><br><span style="font-size:.8rem;font-style:italic">Whole-person care. Thoughtful psychiatry. A healthier path forward.</span><br><span style="font-size:.8rem">© 2026 Riverwell Psychiatry</span></div>
-    <nav aria-label="Footer"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#provider">About</a><a href="#request">Contact</a></nav>
+    <nav aria-label="Footer"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#provider">About</a><a href="#contact">Contact</a></nav>
     <div>In crisis, call or text <strong style="color:var(--on-navy)">988</strong></div>
   </div>
 </footer>
