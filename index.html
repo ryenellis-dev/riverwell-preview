@@ -298,6 +298,13 @@ footer a:hover{color:var(--on-navy)}
 </style>
 </head>
 <body>
+<!--preview--><style>
+.ll-vers{position:fixed;left:14px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:4px;background:#fff;border:1px solid #dfe6ec;border-radius:999px;padding:5px 8px 5px 14px;font:700 .8rem/1 system-ui,-apple-system,"Segoe UI",sans-serif;color:#44505a;box-shadow:0 8px 20px rgba(0,0,0,.14)}
+.ll-vers a{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;text-decoration:none;color:inherit}
+.ll-vers a:hover{background:#eef2f5}
+.ll-vers a[aria-current]{background:#1f3a56;color:#fff}
+@media (max-width:640px){.ll-vers{position:static;justify-content:center;border:0;border-radius:0;box-shadow:none;background:#fff6d6;color:#5c4708;padding:6px}.ll-vers a[aria-current]{background:#5c4708}}
+</style><nav class="ll-vers" aria-label="Compare versions">Compare <a href="index.html" aria-current="true" title="Version 1">1</a><a href="v2/index.html" title="Version 2">2</a></nav><!--/preview-->
 <div class="crisis"><div class="wrap"><span>In crisis? Call or text <strong>988</strong></span><span>Emergency: <strong>911</strong></span></div></div>
 
 <header class="nav" id="nav">
