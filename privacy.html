@@ -55,11 +55,13 @@ ul{padding-left:1.2rem}li{margin-top:.35rem}
 .lead{color:var(--t);font-weight:500}
 footer{border-top:1px solid var(--line);font-size:.9rem;color:var(--muted)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem 1.4rem;padding-block:1.6rem}
-@media print{.top,.jump,footer{display:none}}
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:10;display:inline-flex;align-items:center;gap:.4em;padding:.7em 1.1em;border-radius:999px;background:var(--btn-bg);color:var(--btn-fg);font:600 .9rem var(--sans);text-decoration:none;box-shadow:0 10px 26px -12px rgba(0,0,0,.5);transition:opacity .3s,transform .3s}
+.totop[data-off]{opacity:0;transform:translateY(10px);pointer-events:none}
+@media print{.top,.jump,footer,.totop{display:none}}
 </style>
 </head>
 <body>
-<header class="top"><div class="wrap"><a class="brand" href="./"><img src="assets/riverwell-mark.png" alt=""><span>Riverwell Psychiatry</span></a><a class="back" href="./">Back to site</a></div></header>
+<header class="top" id="top"><div class="wrap"><a class="brand" href="./"><img src="assets/riverwell-mark.png" alt=""><span>Riverwell Psychiatry</span></a><a class="back" href="./">Back to site</a></div></header>
 <main class="wrap">
 <h1>Privacy &amp; patient rights</h1>
 <ul class="jump"><li><a href="#privacy">Privacy practices</a></li><li><a href="#estimate">Good Faith Estimate</a></li><li><a href="#website">This website</a></li></ul>
@@ -271,5 +273,9 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.6rem
 </section>
 </main>
 <footer><div class="wrap"><span>© 2026 Riverwell Psychiatry</span><span>In crisis, call or text <strong>988</strong></span></div></footer>
+<a class="totop" id="totop" href="#top" data-off>&uarr; Back to top</a>
+<script>
+(function(){ var t=document.getElementById('totop'); function f(){ if((window.scrollY||0)>700) t.removeAttribute('data-off'); else t.setAttribute('data-off',''); } window.addEventListener('scroll',f,{passive:true}); f(); })();
+</script>
 </body>
 </html>
