@@ -177,8 +177,9 @@ section.sec{padding-block:6rem;scroll-margin-top:70px}
 .badge dl{margin:0;display:grid;gap:.9rem;width:100%}
 .badge dl div{border-top:1px solid var(--line);padding-top:.8rem}
 .badge dt{font-family:var(--serif);font-size:2rem;line-height:1;color:var(--deep)}
-.slot{display:none;width:100%;min-height:220px;border:2px dashed var(--blue);border-radius:20px;place-items:center;color:var(--blue);font-weight:600;letter-spacing:.04em}
-.about-wrap.story-open .slot{display:grid}
+.badge .slot{display:none;width:100%;align-self:center}
+.about-wrap.story-open .badge .slot{display:block}
+.story-inline{display:none;width:100%;max-width:420px;height:auto;border-radius:20px}
 .badge dd{margin:.2rem 0 0;font-size:.82rem;color:var(--muted)}
 .about-copy{display:grid;gap:1.2rem}
 .about-copy h2{font-size:clamp(2.3rem,4.4vw,3.4rem)}
@@ -194,7 +195,7 @@ details.story summary::-webkit-details-marker{display:none}
 details.story summary::after{content:"\2192";transition:transform .3s}
 details.story[open] summary::after{transform:rotate(90deg)}
 details.story .more{display:grid;gap:1rem;margin-top:1rem}
-@media (max-width:880px){.about-wrap{grid-template-columns:1fr;gap:2.4rem}.badge{align-self:auto}.about-wrap.story-open .slot{display:none}.edu{grid-template-columns:1fr}}
+@media (max-width:880px){.about-wrap{grid-template-columns:1fr;gap:2.4rem}.badge{align-self:auto}.about-wrap.story-open .badge .slot{display:none}.story-inline{display:block}.edu{grid-template-columns:1fr}}
 
 /* how to begin */
 .begin{background:var(--surface)}
@@ -203,6 +204,7 @@ details.story .more{display:grid;gap:1rem;margin-top:1rem}
 .steps div::before{counter-increment:s;content:counter(s);font-family:var(--serif);font-size:3.2rem;line-height:1;color:var(--blue);opacity:.45}
 .steps h3{font-size:1.45rem}
 .steps p{color:var(--muted);font-size:.97rem}
+.steps p a[href^="tel"]{white-space:nowrap}
 @media (max-width:760px){.steps{grid-template-columns:1fr}}
 
 /* contact */
@@ -260,6 +262,7 @@ footer a:hover{color:#fff}
 .js .rv{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--d,0) * 110ms)}
 .js .rv.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mist{animation:none}.js .rv{opacity:1;transform:none;transition:none}}
+@media (max-width:900px){#contact{scroll-margin-top:44px}}
 </style>
 </head>
 <body>
@@ -277,13 +280,13 @@ footer a:hover{color:#fff}
     <a class="brand" href="#top" aria-label="Riverwell Psychiatry home"><img src="../assets/riverwell-mark.png" alt=""><span><b>Riverwell</b><small>Psychiatry</small></span></a>
     <nav class="menu" aria-label="Main">
       <a href="#services">Services</a><a href="#care">Who we help</a><a href="#pricing">Pricing</a><a href="#about">About Sandi</a><a href="#contact">Contact</a>
-      <a class="btn btn-primary" href="#contact">Request an appointment</a>
+      <a class="btn btn-primary" href="https://app2.rxnt.com/phr/#/patient-enrollment?275b43b0-bc7b-4ae8-a988-c2485a645a8e" target="_blank" rel="noopener">Request an appointment</a>
     </nav>
     <button class="burger" id="burger" aria-expanded="false" aria-controls="sheet">Menu</button>
   </div>
   <div class="sheet" id="sheet" hidden><div class="wrap">
     <a href="#services">Services</a><a href="#care">Who we help</a><a href="#pricing">Pricing</a><a href="#about">About Sandi</a><a href="#begin">How to begin</a><a href="#contact">Contact</a>
-    <a class="btn btn-primary" href="#contact">Request an appointment</a>
+    <a class="btn btn-primary" href="https://app2.rxnt.com/phr/#/patient-enrollment?275b43b0-bc7b-4ae8-a988-c2485a645a8e" target="_blank" rel="noopener">Request an appointment</a>
   </div></div>
 </header>
 
@@ -295,7 +298,7 @@ footer a:hover{color:#fff}
         <p class="brandline rv">Whole-person care. Thoughtful psychiatry. A healthier path forward.</p>
         <h1 class="rv" style="--d:1">A place to feel <i>supported and understood.</i></h1>
         <p class="lede rv" style="--d:2">Compassionate, personalized psychiatric care to help you find balance, healing, and a renewed sense of well-being. Secure telehealth visits anywhere in Texas.</p>
-        <div class="actions rv" style="--d:3"><a class="btn btn-primary" href="#contact">Request an appointment</a><a class="btn btn-soft" href="#services">Explore services</a></div>
+        <div class="actions rv" style="--d:3"><a class="btn btn-primary" href="https://app2.rxnt.com/phr/#/patient-enrollment?275b43b0-bc7b-4ae8-a988-c2485a645a8e" target="_blank" rel="noopener">Request an appointment</a><a class="btn btn-soft" href="#services">Explore services</a></div>
         <div class="pills rv" style="--d:4"><span>Telehealth only</span><span>Teens and adults</span><span>Family insights welcome</span><span>Self-pay</span></div>
       </div>
       <figure class="hero-photo rv" style="--d:2;margin:0">
@@ -423,7 +426,7 @@ footer a:hover{color:#fff}
           <div><dt>7</dt><dd>years of advanced practice</dd></div>
           <div><dt>2</dt><dd>board certifications</dd></div>
         </dl>
-        <div class="slot" aria-hidden="true"><span>Your picture here</span></div>
+        <img class="slot" src="../assets/sandi-story.webp" alt="Sandi Ndlovu smiling outdoors in front of an office building" width="900" height="1200" loading="lazy">
       </aside>
       <div class="about-copy">
         <span class="kicker rv">Meet your provider</span>
@@ -440,6 +443,7 @@ footer a:hover{color:#fff}
         <details class="story rv" style="--d:4">
           <summary>Read Sandi’s story</summary>
           <div class="more">
+            <img class="story-inline" src="../assets/sandi-story.webp" alt="Sandi Ndlovu smiling outdoors in front of an office building" width="900" height="1200" loading="lazy">
             <p>With 23 years of nursing experience and seven years of advanced practice experience, my professional journey has given me a deep appreciation for the complexities of human health and the many factors that influence overall well-being. These experiences shaped my understanding of the relationship between physical and mental health and strengthened my commitment to compassionate, patient- and family-centered care.</p>
             <p>My passion for psychiatry grew from recognizing that health extends far beyond the physical symptoms we see and treat. I founded Riverwell Psychiatry with a vision of providing thoughtful, individualized, and evidence-based psychiatric care that embraces the principles of integrative mental health. Mental wellness is influenced by many interconnected factors, including physical health, life experiences, stress, sleep, nutrition, hormonal changes, and overall lifestyle.</p>
             <p>My approach combines established psychiatric treatments with a broader understanding of the mind-body connection. I value medication management and other evidence-based interventions while recognizing the importance of addressing the underlying and contributing factors that may affect mental well-being.</p>
@@ -458,7 +462,7 @@ footer a:hover{color:#fff}
         <h2 class="rv" style="--d:1">Three steps to getting started</h2>
       </div>
       <div class="steps">
-        <div class="rv"><h3>Reach out</h3><p>Send a request below, email <a href="mailto:mail@riverwellpsychiatry.com">mail@riverwellpsychiatry.com</a>, or call (346) 523-8558. You can also find us on Psychology Today.</p></div>
+        <div class="rv"><h3>Reach out</h3><p>Fill out our secure <a href="https://app2.rxnt.com/phr/#/patient-enrollment?275b43b0-bc7b-4ae8-a988-c2485a645a8e" target="_blank" rel="noopener">new patient request</a> online, or call <a href="tel:+13465238558">(346) 523-8558</a> with any questions.</p></div>
         <div class="rv" style="--d:1"><h3>Your evaluation</h3><p>A 60-minute telehealth visit to understand you as a whole person: your story, your health, and your goals.</p></div>
         <div class="rv" style="--d:2"><h3>Ongoing care</h3><p>Follow-ups, medication management, or therapy, in a plan you help build.</p></div>
       </div>
@@ -470,8 +474,10 @@ footer a:hover{color:#fff}
       <div>
         <p class="close rv">Compassionate Care; Lifelong Support</p>
         <p class="intro rv" style="--d:1">Taking the first step toward mental wellness is an important investment in yourself. Your mental health matters. Let’s work together toward greater balance, resilience, and well-being.</p>
+        <a class="btn btn-primary glim rv" style="--d:1;margin-top:1.4rem" href="https://app2.rxnt.com/phr/#/patient-enrollment?275b43b0-bc7b-4ae8-a988-c2485a645a8e" target="_blank" rel="noopener">Request an appointment</a>
         <dl class="facts rv" style="--d:2">
           <div><dt>Phone</dt><dd><a href="tel:+13465238558">(346) 523-8558</a></dd></div>
+          <div><dt>Fax</dt><dd>(281) 626-9392</dd></div>
           <div><dt>Email</dt><dd><a href="mailto:mail@riverwellpsychiatry.com">mail@riverwellpsychiatry.com</a></dd></div>
           <div><dt>Hours</dt><dd>Monday–Friday 7am–7pm<br>Saturday 7am–4pm<br>Sunday closed</dd></div>
           <div><dt>Visits</dt><dd>Telehealth only · Serving Texas</dd></div>
@@ -480,8 +486,8 @@ footer a:hover{color:#fff}
       </div>
       <form class="req rv" id="reqForm" style="--d:1" novalidate>
         <div id="formBody" style="display:grid;gap:1rem">
-          <h3>Request an appointment</h3>
-          <p class="note">Contact details only, please. We’ll talk about your health at your visit.</p>
+          <h3>Prefer that we contact you?</h3>
+          <p class="note">Leave your details and we’ll reach out. Contact details only, please. We’ll talk about your health at your visit.</p>
           <div class="two">
             <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
             <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
@@ -494,7 +500,7 @@ footer a:hover{color:#fff}
               <input type="radio" id="w-other" name="who" value="other"><label for="w-other">Someone in my care</label>
             </div>
           </div>
-          <button class="btn btn-primary glim" type="submit">Send request</button>
+          <button class="btn btn-soft" type="submit">Send request</button>
         </div>
         <div class="done" id="formDone" hidden>
           <h3>Thank you</h3>
@@ -513,7 +519,7 @@ footer a:hover{color:#fff}
   </div>
 </footer>
 
-<div class="bookbar"><a class="btn btn-primary" href="#contact">Request a visit</a><a class="btn btn-soft" href="tel:+13465238558">Call</a></div>
+<div class="bookbar"><a class="btn btn-primary" href="https://app2.rxnt.com/phr/#/patient-enrollment?275b43b0-bc7b-4ae8-a988-c2485a645a8e" target="_blank" rel="noopener">Request a visit</a><a class="btn btn-soft" href="tel:+13465238558">Call</a></div>
 
 <script>
 (function(){
