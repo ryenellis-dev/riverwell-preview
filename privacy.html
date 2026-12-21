@@ -9,36 +9,31 @@
 <link rel="icon" href="assets/riverwell-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@300;400;500;600&display=swap">
 <style>
 :root{
-  --bg:#FAF6F0; --surface:#FFFFFF; --beige:#EFE6D8; --taupe:#BCA78F;
-  --fg:#1B2A4A; --muted:#4C576A; --blue:#48627D; --gold:#B8913E; --gold-soft:#D9BE7E; --gold-text:#7F5D18;
-  --navy:#1B2A4A; --on-navy:#F5EEE2; --on-navy-muted:#B9C3D3;
-  --line:rgba(27,42,74,.14); --shadow:0 18px 50px -24px rgba(27,42,74,.35);
-  --btn-bg:#1B2A4A; --btn-fg:#FAF6F0; --nav-bg:rgba(250,246,240,.92);
-  --display:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;
-  --sans:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
-  --ease:cubic-bezier(.22,.61,.36,1);
-  --wrap:1160px;
+  --bg:#F3F6F8; --mist:#E4ECF2; --mist-2:#D5E1EA; --surface:#FFFFFF; --sand:#F6F1EA;
+  --ink:#1F2F47; --muted:#5A6878; --blue:#5F80A3; --deep:#2E4A6B; --gold:#B8913E;
+  --line:rgba(31,47,71,.12); --shadow:0 24px 60px -30px rgba(31,47,71,.35);
+  --btn-bg:#2E4A6B; --btn-fg:#FFFFFF; --head-bg:rgba(243,246,248,.9);
+  --serif:"DM Serif Display",Georgia,serif; --sans:"Figtree","Segoe UI",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1); --wrap:1140px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0F1828; --surface:#162238; --beige:#1A2740; --taupe:#8D7B67;
-  --fg:#EFE8DC; --muted:#A9B2C1; --blue:#8FA8C2; --gold:#D4B062; --gold-soft:#A88C4E; --gold-text:#D4B062;
-  --navy:#0A1120; --on-navy:#F5EEE2; --on-navy-muted:#9FAABD;
-  --line:rgba(239,232,220,.13); --shadow:0 18px 50px -24px rgba(0,0,0,.7);
-  --btn-bg:#D4B062; --btn-fg:#0F1828; --nav-bg:rgba(15,24,40,.9); color-scheme:dark}}
+  --bg:#111A26; --mist:#17233A; --mist-2:#1E2D47; --surface:#18243A; --sand:#1A2638;
+  --ink:#EAF0F6; --muted:#A7B4C4; --blue:#9AB6D3; --deep:#C9DAEA; --gold:#D4B062;
+  --line:rgba(234,240,246,.12); --shadow:0 24px 60px -30px rgba(0,0,0,.7);
+  --btn-bg:#9AB6D3; --btn-fg:#111A26; --head-bg:rgba(17,26,38,.9); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0F1828; --surface:#162238; --beige:#1A2740; --taupe:#8D7B67;
-  --fg:#EFE8DC; --muted:#A9B2C1; --blue:#8FA8C2; --gold:#D4B062; --gold-soft:#A88C4E; --gold-text:#D4B062;
-  --navy:#0A1120; --on-navy:#F5EEE2; --on-navy-muted:#9FAABD;
-  --line:rgba(239,232,220,.13); --shadow:0 18px 50px -24px rgba(0,0,0,.7);
-  --btn-bg:#D4B062; --btn-fg:#0F1828; --nav-bg:rgba(15,24,40,.9); color-scheme:dark}
+  --bg:#111A26; --mist:#17233A; --mist-2:#1E2D47; --surface:#18243A; --sand:#1A2638;
+  --ink:#EAF0F6; --muted:#A7B4C4; --blue:#9AB6D3; --deep:#C9DAEA; --gold:#D4B062;
+  --line:rgba(234,240,246,.12); --shadow:0 24px 60px -30px rgba(0,0,0,.7);
+  --btn-bg:#9AB6D3; --btn-fg:#111A26; --head-bg:rgba(17,26,38,.9); color-scheme:dark}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--t);font:400 17px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
-:root{--t:var(--fg);--h:var(--display);--hw:600}
+:root{--t:var(--ink);--h:var(--serif);--hw:400}
 a{color:inherit;text-underline-offset:3px}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
 .wrap{max-width:760px;margin:0 auto;padding-inline:20px}

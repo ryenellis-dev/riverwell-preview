@@ -3,745 +3,510 @@
 <head>
 <meta charset="utf-8">
 <meta name="robots" content="noindex, nofollow">
-<title>Riverwell Psychiatry</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Riverwell Psychiatry: whole-person telehealth psychiatry across Texas with Sandi Ndlovu, PMHNP-BC, AGACNP-BC. Evaluations, medication management, and psychotherapy.">
+<title>Riverwell Psychiatry</title>
+<meta name="description" content="Riverwell Psychiatry: whole-person telehealth psychiatry across Texas with Sandi Ndlovu, PMHNP-BC, AGACNP-BC.">
 <link rel="icon" href="assets/riverwell-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Figtree:wght@300;400;500;600&display=swap">
 <style>
-/* Layout: a slow river down the page. Ivory rooms separated by navy bands, generous air, arched frames, gold only as thread. */
+/* Morning mist. Cool pale blue-white, soft rounded type, provider first, everything folds open instead of stacking. */
 :root{
-  --bg:#FAF6F0; --surface:#FFFFFF; --beige:#EFE6D8; --taupe:#BCA78F;
-  --fg:#1B2A4A; --muted:#4C576A; --blue:#48627D; --gold:#B8913E; --gold-soft:#D9BE7E; --gold-text:#7F5D18;
-  --navy:#1B2A4A; --on-navy:#F5EEE2; --on-navy-muted:#B9C3D3;
-  --line:rgba(27,42,74,.14); --shadow:0 18px 50px -24px rgba(27,42,74,.35);
-  --btn-bg:#1B2A4A; --btn-fg:#FAF6F0; --nav-bg:rgba(250,246,240,.92);
-  --display:"Cormorant Garamond","Cormorant",Georgia,"Times New Roman",serif;
-  --sans:"Jost","Avenir Next","Segoe UI",system-ui,sans-serif;
-  --ease:cubic-bezier(.22,.61,.36,1);
-  --wrap:1160px;
+  --bg:#F3F6F8; --mist:#E4ECF2; --mist-2:#D5E1EA; --surface:#FFFFFF; --sand:#F6F1EA;
+  --ink:#1F2F47; --muted:#5A6878; --blue:#5F80A3; --deep:#2E4A6B; --gold:#B8913E;
+  --line:rgba(31,47,71,.12); --shadow:0 24px 60px -30px rgba(31,47,71,.35);
+  --btn-bg:#2E4A6B; --btn-fg:#FFFFFF; --head-bg:rgba(243,246,248,.9);
+  --serif:"DM Serif Display",Georgia,serif; --sans:"Figtree","Segoe UI",system-ui,sans-serif;
+  --ease:cubic-bezier(.22,.61,.36,1); --wrap:1140px;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0F1828; --surface:#162238; --beige:#1A2740; --taupe:#8D7B67;
-  --fg:#EFE8DC; --muted:#A9B2C1; --blue:#8FA8C2; --gold:#D4B062; --gold-soft:#A88C4E; --gold-text:#D4B062;
-  --navy:#0A1120; --on-navy:#F5EEE2; --on-navy-muted:#9FAABD;
-  --line:rgba(239,232,220,.13); --shadow:0 18px 50px -24px rgba(0,0,0,.7);
-  --btn-bg:#D4B062; --btn-fg:#0F1828; --nav-bg:rgba(15,24,40,.9); color-scheme:dark}}
+  --bg:#111A26; --mist:#17233A; --mist-2:#1E2D47; --surface:#18243A; --sand:#1A2638;
+  --ink:#EAF0F6; --muted:#A7B4C4; --blue:#9AB6D3; --deep:#C9DAEA; --gold:#D4B062;
+  --line:rgba(234,240,246,.12); --shadow:0 24px 60px -30px rgba(0,0,0,.7);
+  --btn-bg:#9AB6D3; --btn-fg:#111A26; --head-bg:rgba(17,26,38,.9); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0F1828; --surface:#162238; --beige:#1A2740; --taupe:#8D7B67;
-  --fg:#EFE8DC; --muted:#A9B2C1; --blue:#8FA8C2; --gold:#D4B062; --gold-soft:#A88C4E; --gold-text:#D4B062;
-  --navy:#0A1120; --on-navy:#F5EEE2; --on-navy-muted:#9FAABD;
-  --line:rgba(239,232,220,.13); --shadow:0 18px 50px -24px rgba(0,0,0,.7);
-  --btn-bg:#D4B062; --btn-fg:#0F1828; --nav-bg:rgba(15,24,40,.9); color-scheme:dark}
+  --bg:#111A26; --mist:#17233A; --mist-2:#1E2D47; --surface:#18243A; --sand:#1A2638;
+  --ink:#EAF0F6; --muted:#A7B4C4; --blue:#9AB6D3; --deep:#C9DAEA; --gold:#D4B062;
+  --line:rgba(234,240,246,.12); --shadow:0 24px 60px -30px rgba(0,0,0,.7);
+  --btn-bg:#9AB6D3; --btn-fg:#111A26; --head-bg:rgba(17,26,38,.9); color-scheme:dark}
 
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-weight:400;font-variant-numeric:lining-nums;font-size:17px;line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--nav-bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:400;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
 a{color:inherit}
-h1,h2,h3{font-family:var(--display);font-weight:500;line-height:1.12;margin:0;text-wrap:balance;letter-spacing:.005em}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
 p{margin:0}
 .wrap{max-width:var(--wrap);margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
-.eyebrow{font-family:var(--sans);font-size:.74rem;font-weight:500;letter-spacing:.32em;text-transform:uppercase;color:var(--blue)}
-.script{font-family:var(--display);font-style:italic;font-weight:400;line-height:1.2}
-.rule{display:block;width:56px;height:1px;background:var(--gold);border:0;margin:0}
-.ph{font-style:italic;color:var(--gold);border-bottom:1px dotted var(--gold-soft)}
-p.ph,small.ph{border-bottom:0}
-li.ph{border-bottom:1px solid var(--line)}
-.band .ph{color:var(--gold-soft)}
-:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.kicker{font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--blue)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
 
-/* buttons */
-.btn{display:inline-flex;align-items:center;gap:.6em;font-family:var(--sans);font-size:.82rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;padding:1em 1.8em;border-radius:999px;border:1px solid transparent;cursor:pointer;transition:transform .5s var(--ease),box-shadow .5s var(--ease),background .4s,color .4s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font:600 .95rem var(--sans);text-decoration:none;padding:.95em 1.7em;border-radius:14px;border:1px solid transparent;cursor:pointer;transition:transform .4s var(--ease),box-shadow .4s var(--ease),background .3s,color .3s}
 .btn-primary{background:var(--btn-bg);color:var(--btn-fg)}
 .btn-primary:hover{transform:translateY(-2px);box-shadow:var(--shadow)}
-.btn-ghost{border-color:var(--line);color:var(--fg);background:transparent}
-.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
-.btn-gold{background:var(--gold);color:#13203A}
-.btn-gold:hover{transform:translateY(-2px);box-shadow:0 14px 40px -18px rgba(0,0,0,.6)}
+.btn-soft{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn-soft:hover{border-color:var(--blue)}
 
-/* preview ribbon + crisis bar */
-.ribbon{background:var(--beige);color:var(--muted);font-size:.78rem;text-align:center;padding-block:.55rem;letter-spacing:.04em}
-.ribbon b{font-weight:500;color:var(--fg)}
-.crisis{background:var(--navy);color:var(--on-navy-muted);font-size:.78rem;letter-spacing:.04em}
-.crisis .wrap{display:flex;justify-content:center;gap:1.4rem;flex-wrap:wrap;padding-block:.45rem}
-.crisis strong{color:var(--on-navy);font-weight:500}
-
-/* nav */
-.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;transition:background .2s,box-shadow .2s}
-.nav.solid{background:var(--nav-bg);box-shadow:0 1px 0 var(--line);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1rem}
+/* top info bar + header */
+.info{background:var(--deep);color:#E9F0F7;font-size:.82rem}
+:root[data-theme="dark"] .info{color:#111A26}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .info{color:#111A26}}
+.info .wrap{display:flex;justify-content:space-between;gap:.4rem 1.4rem;flex-wrap:wrap;padding-block:.5rem}
+.info a{text-decoration:none;font-weight:600}
+header{position:sticky;top:0;z-index:50;background:var(--head-bg);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.85rem}
 .brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
-.brand img{width:46px;height:46px;flex:none;border-radius:50%;box-shadow:0 0 0 1px var(--gold-soft)}
-.brand-name{font-family:var(--display);font-size:1.45rem;font-weight:600;letter-spacing:.06em;line-height:1}
-.brand-sub{display:block;font-family:var(--sans);font-size:.6rem;letter-spacing:.42em;font-weight:500;color:var(--blue);margin-top:.3rem}
-.links{display:flex;align-items:center;gap:2rem}
-.links a{text-decoration:none;font-size:.86rem;letter-spacing:.06em;position:relative}
-.links a:not(.btn)::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
-.links a:not(.btn):hover::after{transform:scaleX(1)}
-.links .btn{padding:.8em 1.4em}
-.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:999px;color:var(--fg);font:500 .74rem var(--sans);letter-spacing:.2em;text-transform:uppercase;padding:.6em 1.1em;cursor:pointer}
-.drawer{border-top:1px solid var(--line);background:var(--nav-bg)}
-.drawer .wrap{display:grid;gap:.2rem;padding-block:1rem 1.4rem}
-.drawer a{text-decoration:none;font-family:var(--display);font-size:1.5rem;padding:.35rem 0}
-.drawer .wrap a.btn{padding:1em 1.8em}
-.drawer .btn{justify-self:start;margin-top:.8rem;font-family:var(--sans);font-size:.8rem}
-@media (max-width:900px){.links{display:none}.menu-btn{display:inline-block}}
-@media (min-width:901px){.drawer{display:none!important}}
+.brand img{width:42px;height:42px;border-radius:12px}
+.brand b{font-family:var(--serif);font-weight:400;font-size:1.4rem;line-height:1}
+.brand small{display:block;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);margin-top:.2rem}
+.menu{display:flex;align-items:center;gap:1.8rem}
+.menu a:not(.btn){text-decoration:none;font-size:.95rem;color:var(--muted)}
+.menu a:not(.btn):hover{color:var(--ink)}
+.menu .btn{padding:.7em 1.3em}
+.burger{display:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:600 .85rem var(--sans);padding:.55em 1em;cursor:pointer}
+.sheet{border-top:1px solid var(--line)}
+.sheet .wrap{display:grid;gap:.1rem;padding-block:.8rem 1.2rem}
+.sheet a{text-decoration:none;font-size:1.15rem;padding:.55rem 0;border-bottom:1px solid var(--line)}
+.sheet .btn{margin-top:.8rem;border-bottom:0}
+@media (max-width:880px){.menu{display:none}.burger{display:inline-block}}
+@media (min-width:881px){.sheet{display:none!important}}
 
 /* hero */
-.hero{position:relative;padding-block:3.5rem 5rem;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:4rem;align-items:center}
-.hero-copy{display:grid;gap:1.6rem;min-width:0}
-.hero h1{font-size:clamp(2.6rem,5.6vw,4.6rem);font-weight:500}
-.hero h1 em{font-style:italic;font-weight:400}
-.hero .tag{display:flex;align-items:center;gap:.9rem;text-wrap:balance;font-family:var(--display);font-style:italic;font-size:clamp(1.2rem,1.8vw,1.4rem);color:var(--fg)}
-.hero .tag i{display:inline-block}
-.hero .tag::before{content:"";width:40px;height:1px;background:var(--gold);flex:none}
-.hero p.lede{font-size:1.12rem;color:var(--muted);max-width:30em}
-.cta-row{display:flex;flex-wrap:wrap;gap:.9rem}
-.reassure{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:.84rem;color:var(--muted);letter-spacing:.03em}
-.reassure span::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--gold);margin-right:.6em;vertical-align:middle}
-.arch{position:relative;aspect-ratio:4/5;max-width:100%;border-radius:999px 999px 28px 28px;overflow:hidden;box-shadow:var(--shadow);isolation:isolate}
-.arch svg{display:block;width:100%;height:100%}
-.arch-frame{position:absolute;inset:14px;border:1px solid rgba(255,255,255,.5);border-radius:999px 999px 18px 18px;pointer-events:none}
-.hero-art{position:relative;min-width:0}
-.hero-art .note{position:absolute;left:-28px;bottom:42px;background:var(--surface);border-radius:18px;padding:1rem 1.2rem;box-shadow:var(--shadow);display:flex;align-items:center;gap:.8rem;max-width:250px}
-.hero-art .note svg{width:30px;height:30px;flex:none}
-.hero-art .note b{display:block;font-family:var(--display);font-size:1.15rem;font-weight:600;line-height:1.2}
-.hero-art .note small{display:block;color:var(--muted);font-size:.82rem;line-height:1.45;text-wrap:balance}
-.shimmer{animation:shimmer 7s ease-in-out infinite}
-.shimmer:nth-child(2n){animation-delay:-2.4s;animation-duration:9s}
-.shimmer:nth-child(3n){animation-delay:-4.1s}
-@keyframes shimmer{0%,100%{opacity:.15;transform:translateX(0)}50%{opacity:.75;transform:translateX(14px)}}
-.sun-glow{animation:glow 8s ease-in-out infinite;transform-origin:center}
-@keyframes glow{0%,100%{opacity:.75}50%{opacity:1}}
-@media (max-width:900px){
-  .hero{padding-block:1.5rem 3.5rem}
-  .hero .wrap{grid-template-columns:1fr;gap:2.6rem}
-  .hero-art{max-width:420px;width:100%;justify-self:center}
-  .arch{aspect-ratio:5/5.6}
-  .hero-art .note{left:-6px;bottom:22px}
-}
-
-/* heal thrive belong band */
-.band{background:var(--navy);color:var(--on-navy)}
-.band .wrap{display:grid;grid-template-columns:repeat(3,1fr);padding-block:4.2rem;gap:2rem;text-align:center}
-.band .word{font-family:var(--display);font-style:italic;font-size:clamp(2.4rem,4.5vw,3.5rem);line-height:1}
-.band .word + .rule{margin:1.2rem auto}
-.band p{color:var(--on-navy-muted);font-size:.95rem;max-width:20em;margin:0 auto}
-@media (max-width:760px){.band .wrap{grid-template-columns:1fr;gap:2.8rem;padding-block:3.4rem}}
+.hero{position:relative;overflow:hidden;padding-block:4rem 5rem}
+.mist{position:absolute;inset:-20%;pointer-events:none;z-index:0;
+  background:radial-gradient(40% 35% at 20% 30%,var(--mist-2),transparent 70%),radial-gradient(35% 30% at 80% 20%,var(--mist),transparent 70%),radial-gradient(45% 40% at 60% 85%,var(--sand),transparent 70%);
+  animation:drift 22s ease-in-out infinite alternate}
+@keyframes drift{from{transform:translate3d(-2%,0,0) scale(1)}to{transform:translate3d(3%,-2%,0) scale(1.06)}}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:4rem;align-items:center}
+.hero-copy{display:grid;gap:1.4rem;min-width:0}
+.hero .brandline{font-size:1rem;color:var(--blue);font-weight:500}
+.hero h1{font-size:clamp(2.6rem,5.4vw,4.4rem)}
+.hero h1 i{color:var(--deep)}
+.hero p.lede{font-size:1.15rem;color:var(--muted);max-width:32em}
+.actions{display:flex;flex-wrap:wrap;gap:.8rem}
+.pills{display:flex;flex-wrap:wrap;gap:.5rem}
+.pills span{font-size:.85rem;padding:.45em 1em;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.hero-photo{position:relative;justify-self:center;width:min(100%,420px)}
+.hero-photo::before{content:"";position:absolute;inset:8% -7% -6% 9%;border-radius:44px;background:linear-gradient(160deg,var(--mist-2),var(--sand));z-index:-1}
+.hero-photo img{display:block;width:100%;height:auto;border-radius:36px;box-shadow:var(--shadow)}
+.hero-photo figcaption{position:absolute;left:-18px;bottom:28px;background:var(--surface);border-radius:18px;padding:.85rem 1.1rem;box-shadow:var(--shadow);font-size:.85rem;color:var(--muted);line-height:1.35}
+.hero-photo figcaption b{display:block;font-family:var(--serif);font-weight:400;font-size:1.25rem;color:var(--ink)}
+@media (max-width:880px){.hero{padding-block:2rem 3.5rem}.hero .wrap{grid-template-columns:1fr;gap:2.6rem}.hero-photo{width:min(100%,340px)}.hero-photo figcaption{left:-8px}}
 
 /* sections */
-section.block{padding-block:6.5rem}
-.head{display:grid;gap:1rem;max-width:40rem;margin-bottom:3.4rem}
-.head.center{text-align:center;margin-left:auto;margin-right:auto;justify-items:center}
-.head h2{font-size:clamp(2.1rem,4vw,3.2rem)}
-.head p{color:var(--muted);font-size:1.05rem}
-@media (max-width:760px){section.block{padding-block:4.5rem}.head{margin-bottom:2.4rem}}
+section.sec{padding-block:6rem;scroll-margin-top:70px}
+.sec-head{display:grid;gap:.9rem;max-width:42rem;margin-bottom:3rem}
+.sec-head.center{text-align:center;justify-items:center;margin-left:auto;margin-right:auto}
+.sec-head h2{font-size:clamp(2.1rem,4vw,3.1rem)}
+.sec-head p{color:var(--muted);font-size:1.06rem}
+@media (max-width:760px){section.sec{padding-block:4.2rem}}
+
+/* approach strip */
+.approach{background:var(--surface);border-block:1px solid var(--line)}
+.approach .wrap{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.approach div{padding:2.6rem 2rem;display:grid;gap:.5rem}
+.approach div + div{border-left:1px solid var(--line)}
+.approach em{font-family:var(--serif);font-style:normal;font-size:2.6rem;line-height:1;color:var(--mist-2);-webkit-text-stroke:1px var(--blue)}
+.approach h3{font-size:1.5rem}
+.approach p{color:var(--muted);font-size:.97rem}
+@media (max-width:760px){.approach .wrap{grid-template-columns:1fr}.approach div + div{border-left:0;border-top:1px solid var(--line)}.approach div{padding:2rem 0}}
+
+/* services accordion */
+.acc{display:grid;gap:1rem;max-width:900px;margin:0 auto}
+.acc article{background:var(--surface);border:1px solid var(--line);border-radius:22px;overflow:hidden;transition:box-shadow .4s var(--ease)}
+.acc article{box-shadow:var(--shadow)}
+.acc .acc-head{display:grid;grid-template-columns:1fr auto;gap:.3rem 1.5rem;align-items:center;padding:1.7rem 2rem}
+.acc .acc-head h3{font-size:clamp(1.5rem,2.6vw,1.95rem)}
+.acc .acc-head .tagline{grid-column:1;color:var(--blue);font-size:.98rem}
+.acc .acc-head .price-hint{grid-column:2;grid-row:1/3;display:flex;align-items:center;gap:1rem;font-size:.88rem;color:var(--muted);white-space:nowrap}
+.acc .body{padding:0 2rem 2rem;display:grid;gap:1rem;color:var(--muted)}
+.acc .body h4{font-size:1.35rem;color:var(--ink);margin-top:.6rem}
+.plain{list-style:none;margin:.2rem 0;padding:0;display:grid;gap:.55rem}
+.plain li{color:var(--muted)}
+.plain b{color:var(--ink);font-weight:600}
+.extra{display:grid;gap:1rem}
+.extra[hidden]{display:none}
+.see{justify-self:start;display:inline-flex;align-items:center;gap:.6rem;margin-top:.3rem;padding:.6em 1.1em .6em 1.3em;border-radius:999px;border:1.5px solid var(--deep);background:transparent;color:var(--deep);font:600 .95rem var(--sans);cursor:pointer;transition:background .25s,color .25s}
+.see i{font-style:normal;font-size:1.3rem;line-height:1;width:1em;text-align:center}
+.see:hover{background:var(--deep);color:var(--surface)}
+.helps{list-style:none;margin:.2rem 0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1.5rem}
+.helps li{padding-left:1.3rem;position:relative;font-size:.96rem;color:var(--ink)}
+.helps li::before{content:"";position:absolute;left:0;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+@media (max-width:700px){.acc .acc-head{grid-template-columns:1fr;padding:1.4rem}.acc .acc-head .price-hint{grid-column:1;grid-row:auto;justify-content:space-between;margin-top:.5rem}.acc .body{padding:0 1.4rem 1.5rem}.helps{grid-template-columns:1fr}}
 
 /* who we care for */
-.care{background:var(--beige)}
-.care-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:5rem;align-items:start}
-.care-intro{display:grid;gap:1.2rem;align-content:start}
-.care-intro h2{font-size:clamp(2.1rem,4vw,3.2rem)}
-.care-intro p{color:var(--muted);font-size:1.05rem}
-.cond-row{display:grid;grid-template-columns:10.5rem 1fr;gap:1.8rem;padding-block:2rem;border-top:1px solid var(--line)}
-.cond-row:last-child{border-bottom:1px solid var(--line)}
-.cond-row h3{font-family:var(--sans);font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--blue);line-height:1.6;padding-top:.45rem}
-.cond-row p{font-family:var(--display);font-size:clamp(1.35rem,2.2vw,1.7rem);line-height:1.4;color:var(--fg)}
-.spot{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem;margin-top:4.5rem}
-.spot > div{background:var(--navy);border-radius:22px;padding:2.4rem;display:grid;gap:.8rem;align-content:start}
-.spot .eyebrow{color:var(--gold-soft)}
-.spot h3{font-size:1.9rem;color:var(--on-navy)}
-.spot p{color:var(--on-navy-muted)}
-@media (max-width:900px){.care-grid{grid-template-columns:1fr;gap:2.4rem}.care-intro{position:static}.spot{grid-template-columns:1fr;margin-top:3rem}}
-@media (max-width:560px){.cond-row{grid-template-columns:1fr;gap:.5rem;padding-block:1.6rem}.spot > div{padding:1.8rem}}
+.care{background:var(--mist)}
+.care-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:4rem;align-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:.6rem}
+.chips span{background:var(--surface);border-radius:999px;padding:.6em 1.15em;font-size:.95rem;box-shadow:0 1px 0 var(--line)}
+.callouts{display:grid;gap:1rem;margin-top:1.6rem}
+.callouts div{border-left:3px solid var(--gold);padding:.4rem 0 .4rem 1.2rem}
+.callouts b{display:block;font-family:var(--serif);font-weight:400;font-size:1.35rem}
+.callouts p{color:var(--muted);font-size:.96rem}
+@media (max-width:880px){.care-wrap{grid-template-columns:1fr;gap:2rem}}
 
-/* services tabs */
-.svc-sec{background:var(--surface)}
-.tabs{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-bottom:3.4rem}
-.tab{font:500 .78rem var(--sans);letter-spacing:.14em;text-transform:uppercase;padding:.95em 1.6em;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer;transition:background .4s,color .4s,border-color .4s}
-.tab:hover{border-color:var(--gold)}
-.tab[aria-selected="true"]{background:var(--btn-bg);color:var(--btn-fg);border-color:var(--btn-bg)}
-.panel{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 4.5rem;align-items:start}
-.panel[hidden]{display:none}
-.panel-lead{display:grid;gap:1.1rem}
-.panel h3{font-size:clamp(2rem,3.4vw,2.8rem)}
-.panel .sub{font-family:var(--display);font-style:italic;font-size:1.3rem;color:var(--blue);line-height:1.35}
-.panel .intro{color:var(--muted);font-size:1.05rem}
-.expect h4,.helps-h{font-family:var(--sans);font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;font-weight:500;color:var(--blue);margin:0 0 .4rem}
-.expect div{padding:1.3rem 0;border-top:1px solid var(--line)}
-.expect div:last-child{border-bottom:1px solid var(--line)}
-.expect b{display:block;font-family:var(--display);font-weight:500;font-size:1.45rem;line-height:1.25;margin-bottom:.25rem}
-.expect p{color:var(--muted);font-size:.97rem}
-.helps{list-style:none;margin:0;padding:0;columns:2;column-gap:2rem}
-.helps li{break-inside:avoid;padding:.6rem 0;border-bottom:1px solid var(--line);font-size:.96rem;color:var(--fg)}
-details.more{grid-column:1/-1;border-top:1px solid var(--line);padding-top:1.4rem;margin-top:1rem}
-details.more summary{cursor:pointer;list-style:none;font:500 .78rem var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--gold-text);display:inline-flex;gap:.6em;align-items:center}
-details.more summary::-webkit-details-marker{display:none}
-details.more summary::after{content:"+";font-size:1.1rem;line-height:1}
-details.more[open] summary::after{content:"\2013"}
-.more-body{display:grid;gap:1rem;margin-top:1.6rem;color:var(--muted);max-width:48rem}
-.more-body h4{font-family:var(--display);font-weight:500;font-size:1.55rem;color:var(--fg);margin:.8rem 0 0}
-@media (max-width:900px){.panel{grid-template-columns:1fr;gap:2rem}}
-@media (max-width:560px){.helps{columns:1}.tabs{justify-content:flex-start}.tab{padding:.85em 1.2em}}
+/* pricing table */
+.table{background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden;max-width:960px;margin:0 auto}
+.trow{display:grid;grid-template-columns:1.4fr repeat(3,.6fr);align-items:center;border-top:1px solid var(--line)}
+.trow:first-child{border-top:0;background:var(--bg)}
+.trow > *{padding:1.15rem 1.4rem}
+.trow .svc b{display:block;font-family:var(--serif);font-weight:400;font-size:1.25rem}
+.trow .svc small{color:var(--muted);font-size:.86rem}
+.trow .cell{text-align:center;font-size:1.05rem}
+.trow .cell span{display:block;font-size:.74rem;color:var(--muted);letter-spacing:.06em}
+.trow .th{font-size:.78rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);text-align:center}
+.trow .th:first-child{text-align:left}
+.policies{max-width:960px;margin:1.4rem auto 0;display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.policies div{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:1.3rem 1.4rem}
+.policies b{display:block;margin-bottom:.3rem}
+.policies p{color:var(--muted);font-size:.93rem}
+.fine{max-width:960px;margin:1.2rem auto 0;text-align:center;color:var(--muted);font-size:.88rem}
+@media (max-width:760px){
+  .trow{grid-template-columns:1fr 1fr 1fr}
+  .trow:first-child{display:none}
+  .trow .svc{grid-column:1/-1;padding-bottom:.2rem}
+  .trow .cell{padding-top:.4rem}
+  .trow .cell.empty{display:none}
+  .policies{grid-template-columns:1fr}
+}
 
-/* pricing */
-.price-sec{background:var(--beige)}
-.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
-.price.lead{grid-column:1/-1;grid-template-columns:1.4fr .6fr;align-items:center;gap:.9rem 3rem}
-.price.lead .lead-copy{display:grid;gap:.9rem}
-.price.lead .lead-cost{display:grid;justify-items:end;gap:.2rem;text-align:right}
-.price.lead .lead-cost b{font-family:var(--display);font-size:3rem;font-weight:500;line-height:1;color:var(--fg)}
-.price.lead .lead-cost span{color:var(--muted);font-size:.92rem;letter-spacing:.04em}
-.price.lead .btn{margin-top:.9rem}
-.price:not(.lead) h3{min-height:2.2em}
-@media (max-width:1000px){.prices{grid-template-columns:1fr 1fr}.price:last-child{grid-column:1/-1}.price:last-child h3{min-height:0}.price.lead{grid-template-columns:1fr}.price.lead .lead-cost{justify-items:start;text-align:left}}
-.price{background:var(--surface);border-radius:22px;padding:2.2rem;display:grid;gap:.9rem;align-content:start}
-.price:not(.lead){grid-template-rows:auto auto 1fr auto;align-content:stretch}
-.price h3{font-size:1.5rem}
-.price p{color:var(--muted);font-size:.95rem}
-.rates{list-style:none;margin:0;padding:0;display:grid}
-.rates li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.7rem 0;border-top:1px solid var(--line)}
-.rates li span{color:var(--muted);font-size:.92rem;letter-spacing:.04em}
-.rates li b{font-family:var(--display);font-size:1.6rem;font-weight:500;color:var(--fg)}
-.policy{margin-top:1.4rem;border:1px solid var(--line);border-radius:22px;padding:2.2rem;display:grid;grid-template-columns:.8fr 1.2fr;gap:1.2rem 3rem;background:color-mix(in srgb,var(--surface) 55%,transparent)}
-.policy h3{font-size:1.6rem}
-.policy p{color:var(--muted);font-size:.95rem;margin-top:.6rem}
-.policy ul{margin:0;padding-left:1.1rem;color:var(--muted);display:grid;gap:.5rem;font-size:.96rem}
-@media (max-width:760px){.prices,.policy{grid-template-columns:1fr}.price,.policy{padding:1.5rem}.price:not(.lead) h3{min-height:0}.price:not(.lead) p{display:none}.price:not(.lead){grid-template-rows:none}.rates li{padding:.35rem 0}}
+/* about Sandi */
+.about-wrap{display:grid;grid-template-columns:.75fr 1.25fr;gap:4.5rem;align-items:stretch}
+.badge{background:var(--sand);border-radius:28px;padding:2rem;display:grid;gap:1.2rem;justify-items:center;align-content:start;grid-template-rows:auto auto 1fr;text-align:center;align-self:stretch}
+.badge img{width:min(100%,240px);height:auto;border-radius:20px}
+.badge dl{margin:0;display:grid;gap:.9rem;width:100%}
+.badge dl div{border-top:1px solid var(--line);padding-top:.8rem}
+.badge dt{font-family:var(--serif);font-size:2rem;line-height:1;color:var(--deep)}
+.badge .slot{display:none;width:100%;align-self:center}
+.about-wrap.story-open .badge .slot{display:block}
+.story-inline{display:none;width:100%;max-width:420px;height:auto;border-radius:20px}
+.badge dd{margin:.2rem 0 0;font-size:.82rem;color:var(--muted)}
+.about-copy{display:grid;gap:1.2rem}
+.about-copy h2{font-size:clamp(2.3rem,4.4vw,3.4rem)}
+.about-copy .creds{font-weight:600;letter-spacing:.06em;color:var(--blue)}
+.about-copy .sub{font-family:var(--serif);font-style:italic;font-size:1.45rem;color:var(--deep);line-height:1.3}
+.about-copy p{color:var(--muted)}
+.about-copy p.first::first-letter{font-family:var(--serif);float:left;font-size:3.6rem;line-height:.85;padding:.3rem .5rem 0 0;color:var(--deep)}
+.edu{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
+.edu div{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:1rem 1.1rem;font-size:.88rem;color:var(--muted)}
+.edu b{display:block;color:var(--ink);font-weight:600;font-size:.95rem}
+details.story summary{cursor:pointer;list-style:none;font-weight:600;color:var(--deep);display:inline-flex;gap:.5rem;align-items:center}
+details.story summary::-webkit-details-marker{display:none}
+details.story summary::after{content:"\2192";transition:transform .3s}
+details.story[open] summary::after{transform:rotate(90deg)}
+details.story .more{display:grid;gap:1rem;margin-top:1rem}
+@media (max-width:880px){.about-wrap{grid-template-columns:1fr;gap:2.4rem}.badge{align-self:auto}.about-wrap.story-open .badge .slot{display:none}.story-inline{display:block}.edu{grid-template-columns:1fr}}
 
-/* values */
-.values{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;max-width:980px;margin:0 auto}
-.value{padding:1.5rem 1.2rem;display:grid;gap:.9rem;justify-items:center}
-.value + .value{border-left:1px solid var(--line)}
-.value .lotus{width:38px;height:38px}
-.value h3{font-family:var(--sans);font-size:.86rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase}
-.value p{color:var(--muted);font-size:.96rem;max-width:17em}
-@media (max-width:760px){.values{grid-template-columns:1fr}.value + .value{border-left:0;border-top:1px solid var(--line)}}
+/* how to begin */
+.begin{background:var(--surface)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;counter-reset:s}
+.steps div{position:relative;padding:2rem 1.8rem 2rem;border-radius:22px;background:var(--bg);display:grid;gap:.6rem;align-content:start}
+.steps div::before{counter-increment:s;content:counter(s);font-family:var(--serif);font-size:3.2rem;line-height:1;color:var(--blue);opacity:.45}
+.steps h3{font-size:1.45rem}
+.steps p{color:var(--muted);font-size:.97rem}
+.steps p a[href^="tel"]{white-space:nowrap}
+@media (max-width:760px){.steps{grid-template-columns:1fr}}
 
-/* steps */
-.steps-sec{background:var(--surface)}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2.4rem;counter-reset:step;position:relative}
-.steps::before{content:"";position:absolute;top:30px;left:16%;right:16%;height:1px;background:linear-gradient(90deg,transparent,var(--gold-soft),transparent)}
-.step{display:grid;gap:.8rem;justify-items:center;align-content:start;text-align:center;position:relative}
-.step .num{width:60px;height:60px;border-radius:50%;border:1px solid var(--gold);display:grid;place-items:center;font-family:var(--display);font-size:1.6rem;background:var(--surface);color:var(--gold)}
-.step h3{font-size:1.6rem;margin-top:.4rem}
-.step p{color:var(--muted);max-width:18em;font-size:.97rem}
-.steps.two-up{grid-template-columns:repeat(2,1fr);max-width:860px;margin:0 auto;gap:3rem}
-.steps.two-up::before{left:25%;right:25%}
-.step p a{white-space:nowrap}
-.step .btn{margin-top:.6rem}
-@media (max-width:760px){.steps,.steps.two-up{grid-template-columns:1fr;gap:2.6rem}.steps::before{display:none}}
+.gfe{margin-top:1.6rem;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:1.6rem 1.9rem;display:grid;grid-template-columns:.7fr 1.3fr;gap:.8rem 2.5rem;align-items:center}
+.gfe h3{font-size:1.35rem}.gfe p{color:var(--muted);font-size:.95rem}
+@media (max-width:760px){.gfe{grid-template-columns:1fr;padding:1.4rem}}
 
-/* provider */
-.provider{display:grid;grid-template-columns:.8fr 1.2fr;gap:5rem;align-items:stretch}
-.side{background:var(--beige);border-radius:32px;padding:1.4rem 1.4rem 2rem;display:flex;flex-direction:column;gap:1.6rem;min-width:0}
-.side-info{flex:1;display:grid;align-content:center;justify-items:center;gap:1.6rem;text-align:center}
-.side-info img{width:64px;height:64px;border-radius:50%}
-.side .facts{display:grid;grid-template-columns:repeat(3,1fr);align-items:start;gap:1rem 1.8rem;padding:0}
-.side .facts small{font-size:.72rem;letter-spacing:.06em;max-width:9em;line-height:1.4}
-.side .facts div{justify-items:center;gap:.4rem}
-.portrait{position:relative;max-width:100%;border-radius:26px;overflow:hidden;
-  box-shadow:0 2px 0 rgba(255,255,255,.5) inset,0 1px 2px rgba(27,42,74,.18),0 14px 28px -12px rgba(27,42,74,.35),0 40px 70px -30px rgba(27,42,74,.5);
-  transform:translateY(-6px)}
-.portrait img{display:block;width:100%;height:auto}
-.portrait::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  box-shadow:inset 0 2px 1px rgba(255,255,255,.45),inset 0 -3px 6px rgba(0,0,0,.18),inset 0 0 0 1px rgba(255,255,255,.18)}
-.provider-copy{display:grid;gap:1.3rem;min-width:0;align-content:center}
-.provider-copy h2{font-size:clamp(2.2rem,4vw,3.2rem)}
-.provider-copy .role{font-size:.8rem;letter-spacing:.24em;text-transform:uppercase;color:var(--blue);font-weight:500}
-.provider-copy p{color:var(--muted)}
-.provider-copy .sub{font-family:var(--display);font-style:italic;font-size:1.35rem;color:var(--fg);line-height:1.35}
-.facts{display:flex;flex-wrap:wrap;gap:1.2rem 2.4rem;padding-block:.4rem}
-.facts div{display:grid;gap:.1rem}
-.facts b{font-family:var(--display);font-weight:500;font-size:2.1rem;line-height:1;color:var(--gold-text)}
-.facts small{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
-.provider-copy details.more{margin-top:.2rem}
-.story-photo{display:none;width:100%;height:auto;border-radius:26px;box-shadow:var(--shadow)}
-.provider:has(details.more[open]) .side .story-photo{display:block}
-.more-body .story-photo{max-width:420px}
-@media (max-width:900px){.provider:has(details.more[open]) .side .story-photo{display:none}.more-body .story-photo{display:block}}
-@media (max-width:900px){.provider{grid-template-columns:1fr;gap:2.6rem}.side{max-width:420px;justify-self:center;width:100%}.portrait{width:100%}}
-.js .portrait.rv.in{transform:translateY(-6px)}
-
-
-/* closing */
-.closing{background:var(--navy);color:var(--on-navy);position:relative;overflow:hidden;overflow:clip}
-.closing::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;background:radial-gradient(50% 60% at 50% 100%,rgba(212,176,98,.22),transparent 70%);pointer-events:none}
-.closing .wrap{display:grid;grid-template-columns:1fr 1fr;gap:4.5rem;padding-block:6.5rem;position:relative;align-items:center}
-.closing .script{font-size:clamp(2.4rem,5vw,3.8rem);color:var(--on-navy)}
-.closing .rule{margin:1.4rem 0}
-.closing p{color:var(--on-navy-muted);max-width:28em}
-.closing .contact{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:1.2rem 2.2rem;display:grid;color:var(--on-navy-muted)}
-.closing .contact span{display:grid;grid-template-columns:5.5rem 1fr;align-items:baseline;gap:.4rem 1rem;padding:.8rem 0;overflow-wrap:anywhere}
-.closing .contact span+span{border-top:1px solid rgba(255,255,255,.1)}
-@media (max-width:480px){.closing .contact{padding:.8rem 1.4rem}.closing .contact span{grid-template-columns:1fr;gap:0}}
-.closing .contact b{color:var(--on-navy);font-weight:500;letter-spacing:.08em;font-size:.76rem;text-transform:uppercase}
-.glim{position:relative;overflow:hidden;box-shadow:0 10px 26px -10px rgba(212,176,98,.75)}
-.glim::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:glim 3.6s ease-in-out infinite;pointer-events:none}
+/* contact */
+.contact{background:linear-gradient(180deg,var(--mist),var(--bg))}
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.contact .close{font-family:var(--serif);font-style:italic;font-size:clamp(2rem,4vw,2.8rem);color:var(--deep)}
+.contact .intro{color:var(--muted);margin-top:1rem}
+.facts{margin:0;display:grid;gap:.8rem;background:var(--surface);border-radius:26px;padding:1.8rem 2.2rem;box-shadow:var(--shadow);min-width:0;overflow-wrap:anywhere}
+.facts div{display:grid;grid-template-columns:6.5rem 1fr;gap:1rem;padding-bottom:.8rem;border-bottom:1px solid var(--line);font-size:.97rem}
+.facts div:last-child{border-bottom:0;padding-bottom:0}
+.facts dt{font-weight:600;color:var(--muted);font-size:.85rem;letter-spacing:.04em}
+.facts dd{margin:0}
+.facts a{text-decoration:none;color:var(--deep);font-weight:500}
+.glim{position:relative;overflow:hidden;box-shadow:0 10px 24px -12px rgba(46,74,107,.7)}
+.glim::after{content:"";position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);animation:glim 3.6s ease-in-out infinite}
 @keyframes glim{0%,55%{left:-60%}100%{left:130%}}
 @media (prefers-reduced-motion:reduce){.glim::after{animation:none;display:none}}
-@media (max-width:900px){.closing .wrap{grid-template-columns:1fr;gap:3rem;padding-block:4.5rem}}
+@media (max-width:880px){.contact-wrap{grid-template-columns:1fr;gap:2.5rem}}
+@media (max-width:480px){.facts{padding:1.2rem 1.4rem}.facts div{grid-template-columns:1fr;gap:.1rem}}
 
-
-footer{background:var(--navy);color:var(--on-navy-muted);font-size:.86rem}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.5rem;padding-block:2.6rem}
-footer .brand-name{color:var(--on-navy)}
-footer nav{display:flex;flex-wrap:wrap;gap:1.4rem}
+footer{background:var(--deep);color:#DCE6F0;font-size:.9rem}
+:root[data-theme="dark"] footer{background:#0B121C}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) footer{background:#0B121C}}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1.4rem;padding-block:2.6rem}
+footer b{font-family:var(--serif);font-weight:400;font-size:1.3rem;color:#fff}
+footer nav{display:flex;flex-wrap:wrap;gap:1.2rem}
 footer a{text-decoration:none}
-footer a:hover{color:var(--on-navy)}
+footer a:hover{color:#fff}
 
-/* soft scroll reveal */
-.js .rv{opacity:0;transform:translateY(30px);transition:opacity 1.2s var(--ease),transform 1.2s var(--ease);transition-delay:calc(var(--d,0) * 130ms)}
-.js .rv.zoom{transform:translateY(20px) scale(.97)}
-.js .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .js .rv{opacity:1;transform:none;transition:none}
-  .shimmer,.sun-glow{animation:none}
-  .btn,.card{transition:none}
+/* phone booking bar */
+.bookbar{display:none}
+@media (max-width:640px){
+  .bookbar{display:flex;position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:60;gap:.6rem}
+  .bookbar a{flex:1;padding:.85em 1em;border-radius:14px;box-shadow:var(--shadow)}
+  body{padding-bottom:84px}
 }
-.more-h{font-size:1.3rem;color:var(--ink);margin:1.1rem 0 .3rem}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--d,0) * 110ms)}
+.js .rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mist{animation:none}.js .rv{opacity:1;transform:none;transition:none}}
 @media (max-width:900px){#contact{scroll-margin-top:44px}}
 </style>
 </head>
 <body>
-<!--preview--><style>
-.ll-vers{position:fixed;left:14px;bottom:16px;z-index:9999;display:flex;align-items:center;gap:4px;background:#fff;border:1px solid #dfe6ec;border-radius:999px;padding:5px 8px 5px 14px;font:700 .8rem/1 system-ui,-apple-system,"Segoe UI",sans-serif;color:#44505a;box-shadow:0 8px 20px rgba(0,0,0,.14)}
-.ll-vers a{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;text-decoration:none;color:inherit}
-.ll-vers a:hover{background:#eef2f5}
-.ll-vers a[aria-current]{background:#1f3a56;color:#fff}
-@media (max-width:640px){.ll-vers{position:static;justify-content:center;border:0;border-radius:0;box-shadow:none;background:#fff6d6;color:#5c4708;padding:6px}.ll-vers a[aria-current]{background:#5c4708}}
-</style><nav class="ll-vers" aria-label="Compare versions">Compare <a href="index.html" aria-current="true" title="Version 1">1</a><a href="v2/index.html" title="Version 2">2</a></nav><!--/preview-->
-<div class="crisis"><div class="wrap"><span>In crisis? Call or text <strong>988</strong></span><span>Emergency: <strong>911</strong></span></div></div>
+<div class="info"><div class="wrap"><span>In crisis? Call or text <b>988</b> · Emergency <b>911</b></span><span>Telehealth across Texas · <a href="tel:+13465238558">(346) 523-8558</a></span></div></div>
 
-<header class="nav" id="nav">
+<header id="top">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Riverwell Psychiatry home">
-      <img src="assets/riverwell-mark.png" alt="">
-      <span><span class="brand-name">RIVERWELL</span><span class="brand-sub">PSYCHIATRY</span></span>
-    </a>
-    <nav class="links" aria-label="Main">
-      <a href="#services">Services</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#provider">About</a>
-      <a href="#contact">Contact</a>
-      <a class="btn btn-primary" href="https://app2.rxnt.com/phr/#/patient-enrollment?275b43b0-bc7b-4ae8-a988-c2485a645a8e" target="_blank" rel="noopener">Request appointment</a>
+    <a class="brand" href="#top" aria-label="Riverwell Psychiatry home"><img src="assets/riverwell-mark.png" alt=""><span><b>Riverwell</b><small>Psychiatry</small></span></a>
+    <nav class="menu" aria-label="Main">
+      <a href="#services">Services</a><a href="#care">Who we help</a><a href="#pricing">Pricing</a><a href="#about">About Sandi</a><a href="#contact">Contact</a>
+      <a class="btn btn-primary" href="https://app2.rxnt.com/phr/#/patient-enrollment?275b43b0-bc7b-4ae8-a988-c2485a645a8e" target="_blank" rel="noopener">Request an appointment</a>
     </nav>
-    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="drawer">Menu</button>
+    <button class="burger" id="burger" aria-expanded="false" aria-controls="sheet">Menu</button>
   </div>
-  <div class="drawer" id="drawer" hidden>
-    <div class="wrap">
-      <a href="#care">Who we care for</a>
-      <a href="#services">Services</a>
-      <a href="#pricing">Pricing</a>
-      <a href="#provider">About</a>
-      <a href="#start">Getting started</a>
-      <a href="#contact">Contact</a>
-      <a class="btn btn-primary" href="https://app2.rxnt.com/phr/#/patient-enrollment?275b43b0-bc7b-4ae8-a988-c2485a645a8e" target="_blank" rel="noopener">Request appointment</a>
-    </div>
-  </div>
+  <div class="sheet" id="sheet" hidden><div class="wrap">
+    <a href="#services">Services</a><a href="#care">Who we help</a><a href="#pricing">Pricing</a><a href="#about">About Sandi</a><a href="#begin">How to begin</a><a href="#contact">Contact</a>
+    <a class="btn btn-primary" href="https://app2.rxnt.com/phr/#/patient-enrollment?275b43b0-bc7b-4ae8-a988-c2485a645a8e" target="_blank" rel="noopener">Request an appointment</a>
+  </div></div>
 </header>
 
-<main id="top">
+<main>
   <section class="hero">
+    <div class="mist" aria-hidden="true"></div>
     <div class="wrap">
       <div class="hero-copy">
-        <p class="tag rv" style="--d:0"><span><i>Whole-person care.</i> <i>Thoughtful psychiatry.</i> <i>A healthier path forward.</i></span></p>
-        <h1 class="rv" style="--d:1">A place to feel <em>supported and understood.</em></h1>
-        <p class="lede rv" style="--d:2">Personalized telehealth psychiatry for teens and adults across Texas, to help you find balance, healing, and a renewed sense of well-being.</p>
-        <div class="cta-row rv" style="--d:4">
-          <a class="btn btn-primary" href="https://app2.rxnt.com/phr/#/patient-enrollment?275b43b0-bc7b-4ae8-a988-c2485a645a8e" target="_blank" rel="noopener">Request an appointment</a>
-          <a class="btn btn-ghost" href="#provider">Meet your provider</a>
-        </div>
-        <div class="reassure rv" style="--d:5"><span>Telehealth only</span><span>Teens and adults</span><span>Family insights welcome</span></div>
+        <p class="brandline rv">Whole-person care. Thoughtful psychiatry. A healthier path forward.</p>
+        <h1 class="rv" style="--d:1">A place to feel <i>supported and understood.</i></h1>
+        <p class="lede rv" style="--d:2">Compassionate, personalized psychiatric care to help you find balance, healing, and a renewed sense of well-being. Secure telehealth visits anywhere in Texas.</p>
+        <div class="actions rv" style="--d:3"><a class="btn btn-primary" href="https://app2.rxnt.com/phr/#/patient-enrollment?275b43b0-bc7b-4ae8-a988-c2485a645a8e" target="_blank" rel="noopener">Request an appointment</a><a class="btn btn-soft" href="#services">Explore services</a></div>
+        <div class="pills rv" style="--d:4"><span>Telehealth only</span><span>Teens and adults</span><span>Family insights welcome</span><span>Self-pay</span></div>
       </div>
-
-      <div class="hero-art rv zoom" style="--d:2">
-        <div class="arch">
-          <svg viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" role="img" aria-label="A calm river at sunrise">
-            <defs>
-              <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#3E5577"/><stop offset=".38" stop-color="#9A9BAE"/>
-                <stop offset=".62" stop-color="#E9B98A"/><stop offset=".78" stop-color="#F6D7A6"/>
-              </linearGradient>
-              <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#E8B888"/><stop offset=".25" stop-color="#9C8B92"/>
-                <stop offset=".7" stop-color="#4B5F7E"/><stop offset="1" stop-color="#1F2E4C"/>
-              </linearGradient>
-              <radialGradient id="sun" cx=".5" cy=".5" r=".5">
-                <stop offset="0" stop-color="#FFF4D6"/><stop offset=".35" stop-color="#FBDDA0" stop-opacity=".9"/><stop offset="1" stop-color="#F3C47E" stop-opacity="0"/>
-              </radialGradient>
-              <linearGradient id="path" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stop-color="#FFE7B5" stop-opacity=".9"/><stop offset="1" stop-color="#FFE7B5" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-            <rect width="400" height="300" fill="url(#sky)"/>
-            <circle class="sun-glow" cx="200" cy="262" r="90" fill="url(#sun)"/>
-            <circle cx="200" cy="268" r="16" fill="#FFF3D4"/>
-            <path d="M0 250 C20 232 34 236 48 226 C62 214 80 222 92 232 C104 240 118 236 132 246 C146 256 160 260 174 269 C182 274 188 279 194 284 L0 284Z" fill="#2E4258" opacity=".85"/>
-            <path d="M400 236 C384 222 368 228 352 216 C338 206 318 214 304 226 C290 238 274 236 260 248 C248 258 236 263 226 270 C218 275 212 279 206 284 L400 284Z" fill="#2E4258" opacity=".85"/>
-            <path d="M0 270 C24 254 46 262 70 252 C96 242 118 258 142 266 C160 272 176 276 190 282 L190 300 L0 300Z" fill="#203349"/>
-            <path d="M400 262 C376 248 352 258 330 248 C306 238 284 254 262 264 C244 272 226 278 210 282 L210 300 L400 300Z" fill="#203349"/>
-            <rect y="282" width="400" height="218" fill="url(#water)"/>
-            <path d="M188 282 L212 282 L250 500 L150 500Z" fill="url(#path)" opacity=".55"/>
-            <g stroke="#FFEFCB" stroke-linecap="round">
-              <line class="shimmer" x1="176" y1="300" x2="222" y2="300" stroke-width="2"/>
-              <line class="shimmer" x1="160" y1="326" x2="236" y2="326" stroke-width="2"/>
-              <line class="shimmer" x1="120" y1="350" x2="170" y2="350" stroke-width="1.5"/>
-              <line class="shimmer" x1="214" y1="368" x2="290" y2="368" stroke-width="2"/>
-              <line class="shimmer" x1="150" y1="398" x2="250" y2="398" stroke-width="2.4"/>
-              <line class="shimmer" x1="60" y1="420" x2="120" y2="420" stroke-width="1.5"/>
-              <line class="shimmer" x1="270" y1="440" x2="350" y2="440" stroke-width="1.5"/>
-              <line class="shimmer" x1="140" y1="466" x2="260" y2="466" stroke-width="2.6"/>
-            </g>
-          </svg>
-          <div class="arch-frame"></div>
-        </div>
-        <div class="note">
-          <svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="var(--beige)"/><path d="M16 11.5c-1.8-3.6-7.5-3.5-7.5 1.3 0 4.2 7.5 8 7.5 8s7.5-3.8 7.5-8c0-4.8-5.7-4.9-7.5-1.3z" fill="none" stroke="var(--gold)" stroke-width="1.6"/></svg>
-          <span><b>Care from home</b><small>Secure video visits anywhere in Texas.</small></span>
-        </div>
-      </div>
+      <figure class="hero-photo rv" style="--d:2;margin:0">
+        <img src="assets/sandi-ndlovu.webp" alt="Sandi Ndlovu, PMHNP-BC, AGACNP-BC" width="1167" height="1348">
+        <figcaption><b>Sandi Ndlovu</b>PMHNP-BC · AGACNP-BC</figcaption>
+      </figure>
     </div>
   </section>
 
-  <section class="band" aria-label="Our promise">
+  <section class="approach" aria-label="Our approach">
     <div class="wrap">
-      <div class="rv" style="--d:0"><div class="word">Heal.</div><hr class="rule"><p>Move toward healing at your own pace, with someone beside you.</p></div>
-      <div class="rv" style="--d:1"><div class="word">Thrive.</div><hr class="rule"><p>Feel your best, today and through the years ahead.</p></div>
-      <div class="rv" style="--d:2"><div class="word">Belong.</div><hr class="rule"><p>Feel heard, understood, and cared for.</p></div>
+      <div class="rv"><em>01</em><h3>Comprehensive</h3><p>A thorough understanding of your mental, emotional, medical, and psychosocial health.</p></div>
+      <div class="rv" style="--d:1"><em>02</em><h3>Integrative</h3><p>Exploring the connection between mental wellness, physical health, and lifestyle.</p></div>
+      <div class="rv" style="--d:2"><em>03</em><h3>Personalized</h3><p>Collaborative treatment planning that respects your individual needs and goals.</p></div>
     </div>
   </section>
 
-  <section class="block care" id="care">
-    <div class="wrap care-grid">
-      <div class="care-intro">
-        <span class="eyebrow rv">We help</span>
-        <h2 class="rv" style="--d:1">Teens and adults, in partnership with families.</h2>
-        <hr class="rule rv" style="--d:2">
-        <p class="rv" style="--d:3">From mood and anxiety disorders to complex behavioral concerns, care starts with understanding the whole person, and the people who know them best.</p>
-      </div>
-      <div class="cond">
-        <div class="cond-row rv" style="--d:0"><h3>Mood &amp; anxiety</h3><p>Depression, anxiety and panic, bipolar disorders, OCD, adjustment disorders, chronic stress and burnout.</p></div>
-        <div class="cond-row rv" style="--d:1"><h3>Trauma &amp; complex conditions</h3><p>PTSD and trauma, schizophrenia, autism (previously diagnosed), behavioral concerns, bullying-related concerns.</p></div>
-        <div class="cond-row rv" style="--d:2"><h3>Sleep &amp; focus</h3><p>Insomnia and sleep troubles, brain fog, and difficulty concentrating.</p></div>
-      </div>
-    </div>
-    <div class="wrap spot">
-      <div class="rv" style="--d:0"><span class="eyebrow">Family &amp; placement support</span><h3>Group homes, foster care, and adoption</h3><p>Steady psychiatric care for young people in care, working alongside the families and caregivers around them.</p></div>
-      <div class="rv" style="--d:1"><span class="eyebrow">Specialized care</span><h3>Adult congenital heart disease</h3><p>Mental health care for adults living with congenital heart disease, from a provider who understands both.</p></div>
-    </div>
-  </section>
-
-
-  <section class="block svc-sec" id="services">
+  <section class="sec" id="services">
     <div class="wrap">
-      <div class="head center">
-        <span class="eyebrow rv">Services</span>
-        <h2 class="rv" style="--d:1">Care built around you</h2>
-        <p class="rv" style="--d:2">Secure telehealth appointments for psychiatric evaluation, medication management, and psychotherapy.</p>
+      <div class="sec-head center">
+        <span class="kicker rv">Services</span>
+        <h2 class="rv" style="--d:1">You are more than your diagnosis</h2>
+        <p class="rv" style="--d:2">What to expect from each kind of visit.</p>
       </div>
-      <div class="tabs rv" role="tablist" aria-label="Services">
-        <button class="tab" role="tab" id="t-eval" aria-controls="p-eval" aria-selected="true">Psychiatric evaluation</button>
-        <button class="tab" role="tab" id="t-med" aria-controls="p-med" aria-selected="false" tabindex="-1">Medication management</button>
-        <button class="tab" role="tab" id="t-ther" aria-controls="p-ther" aria-selected="false" tabindex="-1">Psychotherapy</button>
-      </div>
-
-      <div class="panel" role="tabpanel" id="p-eval" aria-labelledby="t-eval">
-        <div class="panel-lead">
-          <h3>Psychiatric Evaluation</h3>
-          <p class="sub">Understanding You. Your Health. Your Path Forward.</p>
-          <p class="intro">A comprehensive psychiatric evaluation is the first step toward understanding your mental health needs and developing a personalized treatment plan.</p>
-        </div>
-        <div class="expect">
-          <h4>What to expect</h4>
-          <div><b>Comprehensive Assessment</b><p>A thorough understanding of your mental, emotional, medical, and psychosocial health.</p></div>
-          <div><b>Integrative Perspective</b><p>Exploring the connection between mental wellness, physical health, and lifestyle factors.</p></div>
-          <div><b>Personalized Treatment</b><p>Collaborative treatment planning that respects your individual needs and goals.</p></div>
-        </div>
-        <details class="more">
-          <summary>Read more</summary>
-          <div class="more-body">
-            <p>We take the time to understand you as a whole person, not simply your symptoms or diagnosis. Your evaluation explores your current concerns, mental health history, medical background, life experiences, and the factors that may influence your emotional and psychological well-being.</p>
-            <p>Our approach recognizes the important connection between physical and mental health. When clinically appropriate, we consider contributing factors such as sleep, stress, nutrition, hormonal changes, medications, medical conditions, and lifestyle.</p>
-            <h4>Our Whole-Person Approach</h4>
-            <p>We believe mental wellness involves more than managing symptoms. We embrace an integrative approach that considers the relationship between the mind, body, and life experiences.</p>
-            <p>Depending on your individual needs, your treatment plan may incorporate evidence-based psychiatric medication management, recommendations for psychotherapy, lifestyle and wellness strategies, and coordination with other healthcare professionals when appropriate.</p>
-            <p>Our goal is to identify meaningful opportunities for improvement while supporting your overall health and well-being.</p>
+      <div class="acc">
+        <article class="rv"><div class="acc-head"><h3>Psychiatric Evaluation</h3><span class="tagline">Understanding You. Your Health. Your Path Forward.</span><span class="price-hint">60 min · $250</span></div>
+          <div class="body">
+            <p>A comprehensive psychiatric evaluation is the first step toward understanding your mental health needs and developing a personalized treatment plan. We take the time to understand you as a whole person, not simply your symptoms or diagnosis.</p>
+            <div class="extra" id="more-1" hidden>
+            <ul class="plain"><li><b>Comprehensive Assessment.</b> Your mental, emotional, medical, and psychosocial health.</li><li><b>Integrative Perspective.</b> How mental wellness, physical health, and lifestyle connect.</li><li><b>Personalized Treatment.</b> A plan built around your needs and goals.</li></ul>
+            <p>Your evaluation explores your current concerns, mental health history, medical background, life experiences, and the factors that may influence your well-being. When clinically appropriate, we consider sleep, stress, nutrition, hormonal changes, medications, medical conditions, and lifestyle.</p>
             <h4>Your Care, Your Voice, Your Journey</h4>
-            <p>We believe the best treatment decisions are made collaboratively. You will have the opportunity to ask questions, share your concerns, discuss your preferences, and actively participate in decisions about your care.</p>
-            <p>Whether you are seeking help for the first time or looking for a new approach to managing your mental health, we are here to meet you with compassion, respect, and clinical expertise.</p>
+            <p>The best treatment decisions are made collaboratively. You will have the opportunity to ask questions, share your concerns, discuss your preferences, and actively participate in decisions about your care.</p>
             <p>At Riverwell Psychiatry, your story matters. Your health matters. And your path to wellness begins with being heard.</p>
+            </div>
+            <button class="see" type="button" aria-expanded="false" aria-controls="more-1"><span>See more</span><i aria-hidden="true">+</i></button>
           </div>
-        </details>
-      </div>
-
-      <div class="panel" role="tabpanel" id="p-med" aria-labelledby="t-med" hidden>
-        <div class="panel-lead">
-          <h3>Medication Management</h3>
-          <p class="sub">Thoughtful Treatment. Personalized Care. Ongoing Support.</p>
-          <p class="intro">The careful evaluation, selection, prescribing, and monitoring of medications used to treat mental health conditions, with individualized treatment and ongoing collaboration.</p>
-        </div>
-        <div class="expect">
-          <h4>Your treatment may include</h4>
-          <div><b>Evidence-Based Prescribing</b><p>Medication decisions guided by clinical assessment, current evidence, and individual needs.</p></div>
-          <div><b>Continuous Monitoring</b><p>Ongoing assessment of medication effectiveness, safety, and tolerability.</p></div>
-          <div><b>Individualized Treatment</b><p>Collaborative decisions that respect your health history, preferences, and wellness goals.</p></div>
-        </div>
-        <details class="more">
-          <summary>Read more</summary>
-          <div class="more-body">
-            <p>We believe effective psychiatric treatment begins with understanding the individual behind the symptoms. Each person’s mental health journey is unique. Our goal is to identify appropriate treatment options that address your symptoms, support emotional well-being, and promote meaningful improvements in daily functioning and quality of life.</p>
-            <h4>An Integrative Approach to Medication Management</h4>
-            <p>Mental health is influenced by more than brain chemistry alone. Physical health, sleep, nutrition, stress, hormonal changes, medical conditions, and life experiences may all contribute to emotional and psychological well-being.</p>
-            <p>Our integrative approach considers these interconnected factors alongside established psychiatric treatments. When appropriate, we incorporate lifestyle and wellness recommendations and coordinate care with other healthcare professionals to support comprehensive treatment.</p>
-            <p>Medication is not always the only answer, nor is it necessarily required for every individual. We believe in exploring appropriate treatment options and making informed decisions together.</p>
-            <h4>Your Treatment, Your Goals, Your Well-Being</h4>
-            <p>Starting or adjusting psychiatric medication can bring questions and concerns. We are committed to providing a supportive, judgment-free environment where you can openly discuss your experiences and participate in decisions about your treatment.</p>
-            <p>Whether you are beginning medication for the first time, seeking adjustments to an existing regimen, or looking for a more comprehensive approach to your mental health, we are here to support you.</p>
-            <p>Our goal is not simply to prescribe medication, but to help you achieve greater stability, improved functioning, and a better quality of life through thoughtful, individualized care.</p>
+        </article>
+        <article class="rv"><div class="acc-head"><h3>Medication Management</h3><span class="tagline">Thoughtful Treatment. Personalized Care. Ongoing Support.</span><span class="price-hint">20–45 min · from $100</span></div>
+          <div class="body">
+            <p>The careful evaluation, selection, prescribing, and monitoring of medications used to treat mental health conditions, with an emphasis on individualized treatment, clinical expertise, and ongoing collaboration.</p>
+            <div class="extra" id="more-2" hidden>
+            <ul class="plain"><li><b>Evidence-Based Prescribing.</b> Guided by clinical assessment, current evidence, and your needs.</li><li><b>Continuous Monitoring.</b> Ongoing review of effectiveness, safety, and tolerability.</li><li><b>Individualized Treatment.</b> Decisions that respect your history, preferences, and goals.</li></ul>
+            <h4>An Integrative Approach</h4>
+            <p>Mental health is influenced by more than brain chemistry alone. Physical health, sleep, nutrition, stress, hormonal changes, medical conditions, and life experiences all play a part. When appropriate, we add lifestyle and wellness recommendations and coordinate with your other healthcare professionals.</p>
+            <p>Medication is not always the only answer, nor is it necessarily required for every individual. We explore appropriate options and make informed decisions together, in a supportive, judgment-free environment.</p>
+            </div>
+            <button class="see" type="button" aria-expanded="false" aria-controls="more-2"><span>See more</span><i aria-hidden="true">+</i></button>
           </div>
-        </details>
-      </div>
-
-      <div class="panel" role="tabpanel" id="p-ther" aria-labelledby="t-ther" hidden>
-        <div class="panel-lead">
-          <h3>Psychotherapy &amp; Supportive Therapy</h3>
-          <p class="sub">Understanding Your Story. Building Resilience. Supporting Emotional Wellness.</p>
-          <p class="intro">A supportive and confidential space to explore challenges, develop healthier coping strategies, gain insight, and work toward meaningful personal growth.</p>
-        </div>
-        <div>
-          <p class="helps-h">Therapy may help with</p>
-          <ul class="helps">
-            <li>Anxiety, excessive worry, and persistent stress</li>
-            <li>Depression, low mood, and emotional difficulties</li>
-            <li>Grief, loss, and significant life transitions</li>
-            <li>Trauma-related concerns and difficult life experiences</li>
-            <li>Relationship and interpersonal challenges</li>
-            <li>Low self-esteem and self-confidence</li>
-            <li>Emotional regulation and overwhelming feelings</li>
-            <li>Adjustment to major life changes</li>
-            <li>Stress management and personal growth</li>
-          </ul>
-        </div>
-        <details class="more">
-          <summary>Read more</summary>
-          <div class="more-body">
-            <p>We believe meaningful mental health care goes beyond managing symptoms. Emotional well-being involves understanding our thoughts, feelings, behaviors, relationships, and life experiences.</p>
-            <p>Every individual has a unique story. We strive to create a compassionate, nonjudgmental environment where you feel comfortable expressing yourself, exploring concerns, and developing the tools needed to navigate life’s challenges.</p>
-            <h4 class="more-h">Our Therapeutic Approach</h4>
+        </article>
+        <article class="rv"><div class="acc-head"><h3>Psychotherapy &amp; Supportive Therapy</h3><span class="tagline">Understanding Your Story. Building Resilience. Supporting Emotional Wellness.</span><span class="price-hint">30–60 min · from $100</span></div>
+          <div class="body">
+            <p>A supportive and confidential space to explore challenges, develop healthier coping strategies, gain insight, and work toward meaningful personal growth. Every individual has a unique story, and we strive to create a compassionate, nonjudgmental space to tell it.</p>
+            <div class="extra" id="more-3" hidden>
+            <h4>Therapy may help with</h4>
+            <ul class="helps">
+              <li>Anxiety, excessive worry, and persistent stress</li>
+              <li>Depression, low mood, and emotional difficulties</li>
+              <li>Grief, loss, and significant life transitions</li>
+              <li>Trauma-related concerns</li>
+              <li>Relationship and interpersonal challenges</li>
+              <li>Low self-esteem and self-confidence</li>
+              <li>Emotional regulation and overwhelming feelings</li>
+              <li>Adjustment to major life changes</li>
+              <li>Stress management and personal growth</li>
+            </ul>
+            <h4>Our Therapeutic Approach</h4>
             <p>Therapy at Riverwell is shaped around you. We draw on evidence-based, supportive approaches and choose them together, based on your goals, your pace, and what feels right for you. Therapy can stand on its own or work alongside medication management, so your care stays connected in one place.</p>
+            </div>
+            <button class="see" type="button" aria-expanded="false" aria-controls="more-3"><span>See more</span><i aria-hidden="true">+</i></button>
           </div>
-        </details>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="block price-sec" id="pricing">
+  <section class="sec care" id="care">
+    <div class="wrap care-wrap">
+      <div class="sec-head" style="margin-bottom:0">
+        <span class="kicker rv">We help</span>
+        <h2 class="rv" style="--d:1">Teens and adults, in partnership with families</h2>
+        <p class="rv" style="--d:2">From mood and anxiety disorders to complex behavioral concerns. Families help us understand each patient’s history and the signs seen at home through the years.</p>
+      </div>
+      <div>
+        <div class="chips rv">
+          <span>Depression</span><span>Anxiety &amp; panic</span><span>Bipolar disorders</span><span>OCD</span><span>PTSD &amp; trauma</span><span>Adjustment disorders</span><span>Schizophrenia</span><span>Autism (previously diagnosed)</span><span>Behavioral concerns</span><span>Bullying-related concerns</span><span>Chronic stress &amp; burnout</span><span>Insomnia &amp; sleep</span><span>Brain fog &amp; concentration</span>
+        </div>
+        <div class="callouts">
+          <div class="rv"><b>Group home, foster care &amp; adoption support</b><p>Steady psychiatric care for young people in care, alongside the families and caregivers around them.</p></div>
+          <div class="rv" style="--d:1"><b>Adult congenital heart disease</b><p>Specialized mental health care from a provider with years of adult congenital cardiac nursing.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="pricing">
     <div class="wrap">
-      <div class="head center">
-        <span class="eyebrow rv">Services &amp; pricing</span>
-        <h2 class="rv" style="--d:1">Thoughtful, personalized, and transparent</h2>
-        <p class="rv" style="--d:2">Riverwell Psychiatry is a self-pay practice. All appointments are secure telehealth visits.</p>
+      <div class="sec-head center">
+        <span class="kicker rv">Pricing</span>
+        <h2 class="rv" style="--d:1">Clear, self-pay rates</h2>
+        <p class="rv" style="--d:2">Quality care should be thoughtful, personalized, and transparent.</p>
       </div>
-      <div class="prices">
-        <div class="price lead rv" style="--d:0">
-          <div class="lead-copy">
-            <span class="eyebrow">Start here</span>
-            <h3>Initial Psychiatric Evaluation</h3>
-            <p>A review of your medical and psychiatric history, current symptoms, diagnostic assessment, and individualized treatment recommendations.</p>
-          </div>
-          <div class="lead-cost"><b>$250</b><span>60 minutes</span><a class="btn btn-primary" href="https://app2.rxnt.com/phr/#/patient-enrollment?275b43b0-bc7b-4ae8-a988-c2485a645a8e" target="_blank" rel="noopener">Request an evaluation</a></div>
-        </div>
-        <div class="price rv" style="--d:1">
-          <span class="eyebrow">Ongoing care</span>
-          <h3>Follow-Up &amp; Medication Management</h3>
-          <p>Monitoring symptoms, evaluating treatment, reviewing medications, addressing side effects, and adjusting when clinically appropriate.</p>
-          <ul class="rates"><li><span>20 minutes</span><b>$100</b></li><li><span>30 minutes</span><b>$125</b></li><li><span>45 minutes</span><b>$165</b></li></ul>
-        </div>
-        <div class="price rv" style="--d:2">
-          <span class="eyebrow">Therapy</span>
-          <h3>Individual Psychotherapy</h3>
-          <p>A supportive space to explore emotional challenges, build healthier coping strategies, manage stress, and grow.</p>
-          <ul class="rates"><li><span>30 minutes</span><b>$100</b></li><li><span>45 minutes</span><b>$150</b></li><li><span>60 minutes</span><b>$190</b></li></ul>
-        </div>
-        <div class="price rv" style="--d:3">
-          <span class="eyebrow">Combined</span>
-          <h3>Medication Management with Psychotherapy</h3>
-          <p>Medication needs and therapeutic goals addressed in the same visit, when clinically appropriate.</p>
-          <ul class="rates"><li><span>30 minutes</span><b>$150</b></li><li><span>45 minutes</span><b>$185</b></li><li><span>60 minutes</span><b>$225</b></li></ul>
-        </div>
+      <div class="table rv" role="table" aria-label="Appointment rates">
+        <div class="trow" role="row"><span class="th" role="columnheader">Appointment</span><span class="th" role="columnheader">Shorter</span><span class="th" role="columnheader">Standard</span><span class="th" role="columnheader">Longer</span></div>
+        <div class="trow" role="row"><span class="svc" role="cell"><b>Initial Psychiatric Evaluation</b><small>History, current symptoms, diagnosis, and a plan</small></span><span class="cell empty" role="cell"></span><span class="cell" role="cell">$250<span>60 min</span></span><span class="cell empty" role="cell"></span></div>
+        <div class="trow" role="row"><span class="svc" role="cell"><b>Follow-Up &amp; Medication Management</b><small>Monitoring, reviewing, and adjusting treatment</small></span><span class="cell" role="cell">$100<span>20 min</span></span><span class="cell" role="cell">$125<span>30 min</span></span><span class="cell" role="cell">$165<span>45 min</span></span></div>
+        <div class="trow" role="row"><span class="svc" role="cell"><b>Individual Psychotherapy</b><small>Coping strategies, stress, and personal growth</small></span><span class="cell" role="cell">$100<span>30 min</span></span><span class="cell" role="cell">$150<span>45 min</span></span><span class="cell" role="cell">$190<span>60 min</span></span></div>
+        <div class="trow" role="row"><span class="svc" role="cell"><b>Medication Management with Psychotherapy</b><small>Both in one visit, when clinically appropriate</small></span><span class="cell" role="cell">$150<span>30 min</span></span><span class="cell" role="cell">$185<span>45 min</span></span><span class="cell" role="cell">$225<span>60 min</span></span></div>
       </div>
-      <div class="policy rv">
-        <div>
-          <h3>Payment &amp; appointment policies</h3>
-          <p>Fees are subject to change, and any changes will be communicated in advance.</p>
-        </div>
-        <ul>
-          <li>Payment is due at the time of service.</li>
-          <li>We accept private-pay patients and do not bill insurance directly.</li>
-          <li>Receipts and superbills may be available on request for possible out-of-network reimbursement.</li>
-          <li>Appointments are held on a secure telehealth platform.</li>
-          <li>Please give at least 24 hours’ notice to cancel or reschedule.</li>
-          <li>Late cancellations and missed appointments may be subject to a $75 fee.</li>
-        </ul>
+      <div class="policies">
+        <div class="rv"><b>Self-pay practice</b><p>Payment is due at the time of service. We don’t bill insurance directly; receipts and superbills may be available on request for out-of-network reimbursement.</p></div>
+        <div class="rv" style="--d:1"><b>Secure telehealth</b><p>All appointments are held on a secure telehealth platform, from wherever you are in Texas.</p></div>
+        <div class="rv" style="--d:2"><b>Cancellations</b><p>Please give at least 24 hours’ notice. Late cancellations and missed appointments may be subject to a $75 fee.</p></div>
       </div>
-      <div class="policy rv" id="estimate">
+      <p class="fine">Fees are subject to change, and any changes will be communicated in advance.</p>
+      <div class="gfe rv" id="estimate">
         <h3>Your right to a Good Faith Estimate</h3>
-        <div>
-          <p style="margin-top:0">If you don’t have insurance or aren’t using it, you have the right to a written estimate of what your care is expected to cost, when you schedule or any time you ask. If you’re billed at least $400 more than your estimate, you can dispute the bill.</p>
-          <p>Questions? Call us, visit <a href="https://www.cms.gov/nosurprises/consumers" target="_blank" rel="noopener">cms.gov/nosurprises</a>, or <a href="privacy.html#estimate">read the full notice</a>.</p>
-        </div>
+        <p>If you don’t have insurance or aren’t using it, you have the right to a written estimate of what your care is expected to cost, when you schedule or any time you ask. If you’re billed at least $400 more than your estimate, you can dispute the bill. Questions? Call us, visit <a href="https://www.cms.gov/nosurprises/consumers" target="_blank" rel="noopener">cms.gov/nosurprises</a>, or <a href="privacy.html#estimate">read the full notice</a>.</p>
       </div>
     </div>
   </section>
 
-  <section class="block" aria-label="Our mission and values">
-    <div class="wrap">
-      <div class="head center">
-        <span class="eyebrow rv">Our mission</span>
-        <h2 class="rv" style="--d:1">Everyone deserves to feel heard, understood, and cared for.</h2>
-        <p class="rv" style="--d:2">We provide compassionate, personalized mental healthcare for individuals navigating life’s challenges, seeking balance, or simply wanting to feel their best.</p>
-      </div>
-      <div class="values">
-        <div class="value rv" style="--d:0"><svg class="lotus" viewBox="0 0 40 40" fill="none" stroke="var(--gold)" stroke-width="1.3" aria-hidden="true"><circle cx="16" cy="20" r="8"/><circle cx="24" cy="20" r="8"/></svg><h3>Integration</h3><p>We work with families to understand each patient’s history and the signs seen at home through the years.</p></div>
-        <div class="value rv" style="--d:1"><svg class="lotus" viewBox="0 0 40 40" fill="none" stroke="var(--gold)" stroke-width="1.3" aria-hidden="true"><path d="M20 30c-4-4-5-10 0-18 5 8 4 14 0 18z"/><path d="M20 30c-6-1-10-6-11-13 6 1 10 5 11 13z"/><path d="M20 30c6-1 10-6 11-13-6 1-10 5-11 13z"/></svg><h3>Compassion</h3><p>Everyone deserves to be heard and accepted.</p></div>
-        <div class="value rv" style="--d:2"><svg class="lotus" viewBox="0 0 40 40" fill="none" stroke="var(--gold)" stroke-width="1.3" aria-hidden="true"><path d="M8 24c4-4 8 4 12 0s8 4 12 0"/><path d="M8 30c4-4 8 4 12 0s8 4 12 0"/><circle cx="20" cy="13" r="4"/></svg><h3>Healing</h3><p>Find balance and a renewed sense of well-being.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block steps-sec" id="start">
-    <div class="wrap">
-      <div class="head center">
-        <span class="eyebrow rv">Getting started</span>
-        <h2 class="rv" style="--d:1">Two simple ways to begin</h2>
-        <p class="rv" style="--d:2">New patients can request a visit online, or reach out to us first. We’ll take it from there.</p>
-      </div>
-      <div class="steps two-up">
-        <div class="step rv" style="--d:0"><span class="num"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4M9 15l2 2 4-4"/></svg></span><h3>Request online</h3><p>Fill out our secure new patient form any time, and we’ll follow up about your first visit.</p><a class="btn btn-primary" href="https://app2.rxnt.com/phr/#/patient-enrollment?275b43b0-bc7b-4ae8-a988-c2485a645a8e" target="_blank" rel="noopener">Start your request</a></div>
-        <div class="step rv" style="--d:1"><span class="num"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></span><h3>Call or email us</h3><p>Have a question first? Call <a href="tel:+13465238558">(346) 523-8558</a> or send a note. Please keep medical details for your visit.</p><a class="btn btn-ghost" href="mailto:mail@riverwellpsychiatry.com?subject=New%20patient%20inquiry">Email Riverwell</a></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="block" id="provider">
-    <div class="wrap provider">
-      <div class="side rv">
-        <div class="portrait zoom"><img src="assets/sandi-ndlovu.webp" alt="Sandi Ndlovu, PMHNP-BC, AGACNP-BC, founder of Riverwell Psychiatry" width="1167" height="1348" loading="lazy"></div>
-        <div class="side-info">
-          <img src="assets/riverwell-mark.png" alt="" width="84" height="84" loading="lazy">
-          <div class="facts">
-            <div><b>23</b><small>Years in nursing</small></div>
-            <div><b>7</b><small>Years in advanced practice</small></div>
-            <div><b>2</b><small>Board certifications</small></div>
-          </div>
-        </div>
-        <img class="story-photo" src="assets/sandi-story.webp" alt="Sandi Ndlovu smiling outdoors in front of an office building" width="900" height="1200" loading="lazy">
-      </div>
-      <div class="provider-copy">
-        <span class="eyebrow rv">Meet your provider</span>
+  <section class="sec" id="about" style="padding-top:0">
+    <div class="wrap about-wrap">
+      <aside class="badge rv">
+        <img src="assets/riverwell-logo.webp" alt="Riverwell Psychiatry logo" width="1206" height="1194" loading="lazy">
+        <dl>
+          <div><dt>23</dt><dd>years of nursing experience</dd></div>
+          <div><dt>7</dt><dd>years of advanced practice</dd></div>
+          <div><dt>2</dt><dd>board certifications</dd></div>
+        </dl>
+        <img class="slot" src="assets/sandi-story.webp" alt="Sandi Ndlovu smiling outdoors in front of an office building" width="900" height="1200" loading="lazy">
+      </aside>
+      <div class="about-copy">
+        <span class="kicker rv">Meet your provider</span>
         <h2 class="rv" style="--d:1">Sandi Ndlovu</h2>
-        <span class="role rv" style="--d:2">PMHNP-BC · AGACNP-BC · Founder</span>
-        <p class="sub rv" style="--d:3">Compassionate Care. A Whole-Person Approach.</p>
-        <p class="rv" style="--d:4">I believe meaningful mental health care begins with seeing the whole person, not simply treating a diagnosis. Our emotional, psychological, and physical health are deeply interconnected, and each deserves thoughtful attention.</p>
-        <p class="rv" style="--d:4">As a dual board-certified Nurse Practitioner in Psychiatric-Mental Health and Adult-Gerontology Acute Care, I bring a broad and comprehensive clinical perspective to patient care.</p>
-        <details class="more rv" style="--d:5">
-          <summary>Read Sandi’s full story</summary>
-          <div class="more-body">
-            <img class="story-photo" src="assets/sandi-story.webp" alt="Sandi Ndlovu smiling outdoors in front of an office building" width="900" height="1200" loading="lazy">
-            <p>With 23 years of nursing experience and seven years of advanced practice experience, my professional journey has given me a deep appreciation for the complexities of human health and the many factors that influence overall well-being.</p>
-            <p>My nursing career has spanned acute care, critical care, adult congenital cardiac care, and critical obstetric care. These experiences shaped my understanding of the intricate relationship between physical and mental health and strengthened my commitment to delivering high-quality, compassionate, patient- and family-centered care.</p>
-            <p>I earned my Bachelor of Science in Nursing from the University of Derby in the United Kingdom, my Adult-Gerontology Acute Care Nurse Practitioner degree from the University of Texas Medical Branch at Galveston, and my Psychiatric-Mental Health Nurse Practitioner degree from Purdue University.</p>
+        <p class="creds rv" style="--d:1">PMHNP-BC · AGACNP-BC · Founder</p>
+        <p class="sub rv" style="--d:2">Compassionate Care. A Whole-Person Approach.</p>
+        <p class="first rv" style="--d:2">I believe meaningful mental health care begins with seeing the whole person, not simply treating a diagnosis. Our emotional, psychological, and physical health are deeply interconnected, and each deserves thoughtful attention.</p>
+        <p class="rv" style="--d:3">As a dual board-certified Nurse Practitioner in Psychiatric-Mental Health and Adult-Gerontology Acute Care, I bring a broad and comprehensive clinical perspective to patient care. My nursing career has spanned acute care, critical care, adult congenital cardiac care, and critical obstetric care.</p>
+        <div class="edu rv" style="--d:3">
+          <div><b>BSN</b>University of Derby, United Kingdom</div>
+          <div><b>AGACNP</b>University of Texas Medical Branch at Galveston</div>
+          <div><b>PMHNP</b>Purdue University</div>
+        </div>
+        <details class="story rv" style="--d:4">
+          <summary>Read Sandi’s story</summary>
+          <div class="more">
+            <img class="story-inline" src="assets/sandi-story.webp" alt="Sandi Ndlovu smiling outdoors in front of an office building" width="900" height="1200" loading="lazy">
+            <p>With 23 years of nursing experience and seven years of advanced practice experience, my professional journey has given me a deep appreciation for the complexities of human health and the many factors that influence overall well-being. These experiences shaped my understanding of the relationship between physical and mental health and strengthened my commitment to compassionate, patient- and family-centered care.</p>
             <p>My passion for psychiatry grew from recognizing that health extends far beyond the physical symptoms we see and treat. I founded Riverwell Psychiatry with a vision of providing thoughtful, individualized, and evidence-based psychiatric care that embraces the principles of integrative mental health. Mental wellness is influenced by many interconnected factors, including physical health, life experiences, stress, sleep, nutrition, hormonal changes, and overall lifestyle.</p>
             <p>My approach combines established psychiatric treatments with a broader understanding of the mind-body connection. I value medication management and other evidence-based interventions while recognizing the importance of addressing the underlying and contributing factors that may affect mental well-being.</p>
-            <p>At Riverwell Psychiatry, my goal is to create a welcoming, safe, and judgment-free environment where every patient feels heard, respected, and actively involved in their care. I believe in building meaningful therapeutic relationships, understanding each person’s unique story, and developing individualized treatment plans that support both immediate needs and long-term wellness.</p>
-            <p>My philosophy is simple: you are more than your diagnosis. Your symptoms do not define you, and your journey to wellness deserves thoughtful, individualized care.</p>
+            <p>At Riverwell Psychiatry, my goal is to create a welcoming, safe, and judgment-free environment where every patient feels heard, respected, and actively involved in their care. Your symptoms do not define you, and your journey to wellness deserves thoughtful, individualized care.</p>
             <p>Whether you are navigating anxiety, depression, mood changes, life transitions, or other mental health challenges, I am committed to walking alongside you with compassion, clinical expertise, and respect for your individual journey.</p>
           </div>
         </details>
-        <div class="rv" style="--d:5"><a class="btn btn-ghost" href="https://app2.rxnt.com/phr/#/patient-enrollment?275b43b0-bc7b-4ae8-a988-c2485a645a8e" target="_blank" rel="noopener">Get started with Sandi</a></div>
       </div>
     </div>
   </section>
 
-
-  <section class="closing" id="contact">
+  <section class="sec begin" id="begin">
     <div class="wrap">
-      <div>
-        <p class="script rv">Compassionate Care; Lifelong Support</p>
-        <hr class="rule rv" style="--d:1">
-        <p class="rv" style="--d:2">Taking the first step toward mental wellness is an important investment in yourself. Request your first visit online, or call or email us with questions.</p>
-        <a class="btn btn-gold glim rv" style="--d:2;margin-top:1.6rem" href="https://app2.rxnt.com/phr/#/patient-enrollment?275b43b0-bc7b-4ae8-a988-c2485a645a8e" target="_blank" rel="noopener">Request an appointment</a>
+      <div class="sec-head center">
+        <span class="kicker rv">How to begin</span>
+        <h2 class="rv" style="--d:1">Three steps to getting started</h2>
       </div>
-      <div class="contact rv zoom" style="--d:1">
-        <span><b>Phone</b><a href="tel:+13465238558">(346) 523-8558</a></span>
-        <span><b>Fax</b>(281) 626-9392</span>
-        <span><b>Email</b><a href="mailto:mail@riverwellpsychiatry.com">mail@riverwellpsychiatry.com</a></span>
-        <span><b>Visits</b>Telehealth only · Serving Texas</span>
-        <span><b>Hours</b>Mon–Fri 7am–7pm · Sat 7am–4pm · Sun closed</span>
-        <span><b>Mail</b>12320 Barker Cypress Rd, Suite 600-1021, Cypress, TX 77429</span>
+      <div class="steps">
+        <div class="rv"><h3>Reach out</h3><p>Fill out our secure <a href="https://app2.rxnt.com/phr/#/patient-enrollment?275b43b0-bc7b-4ae8-a988-c2485a645a8e" target="_blank" rel="noopener">new patient request</a> online, or call <a href="tel:+13465238558">(346) 523-8558</a> with any questions.</p></div>
+        <div class="rv" style="--d:1"><h3>Your evaluation</h3><p>A 60-minute telehealth visit to understand you as a whole person: your story, your health, and your goals.</p></div>
+        <div class="rv" style="--d:2"><h3>Ongoing care</h3><p>Follow-ups, medication management, or therapy, in a plan you help build.</p></div>
       </div>
     </div>
   </section>
 
+  <section class="sec contact" id="contact">
+    <div class="wrap contact-wrap">
+      <div>
+        <p class="close rv">Compassionate Care; Lifelong Support</p>
+        <p class="intro rv" style="--d:1">Taking the first step toward mental wellness is an important investment in yourself. Your mental health matters. Let’s work together toward greater balance, resilience, and well-being.</p>
+        <a class="btn btn-primary glim rv" style="--d:1;margin-top:1.4rem" href="https://app2.rxnt.com/phr/#/patient-enrollment?275b43b0-bc7b-4ae8-a988-c2485a645a8e" target="_blank" rel="noopener">Request an appointment</a>
+      </div>
+      <dl class="facts rv" style="--d:1">
+        <div><dt>Phone</dt><dd><a href="tel:+13465238558">(346) 523-8558</a></dd></div>
+        <div><dt>Fax</dt><dd>(281) 626-9392</dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:mail@riverwellpsychiatry.com">mail@riverwellpsychiatry.com</a></dd></div>
+        <div><dt>Hours</dt><dd>Monday–Friday 7am–7pm<br>Saturday 7am–4pm<br>Sunday closed</dd></div>
+        <div><dt>Visits</dt><dd>Telehealth only · Serving Texas</dd></div>
+        <div><dt>Mail</dt><dd>12320 Barker Cypress Rd, Suite 600-1021, Cypress, TX 77429</dd></div>
+      </dl>
+    </div>
+  </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <div><span class="brand-name">RIVERWELL</span> <span style="letter-spacing:.3em;font-size:.7rem">PSYCHIATRY</span><br><span style="font-size:.8rem;font-style:italic">Whole-person care. Thoughtful psychiatry. A healthier path forward.</span><br><span style="font-size:.8rem">© 2026 Riverwell Psychiatry</span></div>
-    <nav aria-label="Footer"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#provider">About</a><a href="#contact">Contact</a><a href="privacy.html">Privacy &amp; patient rights</a></nav>
-    <div>In crisis, call or text <strong style="color:var(--on-navy)">988</strong></div>
+    <div><b>Riverwell Psychiatry</b><br><span style="font-size:.85rem">Whole-person care. Thoughtful psychiatry. A healthier path forward.</span><br><span style="font-size:.8rem;opacity:.8">© 2026 Riverwell Psychiatry</span></div>
+    <nav aria-label="Footer"><a href="#services">Services</a><a href="#pricing">Pricing</a><a href="#about">About Sandi</a><a href="#contact">Contact</a><a href="privacy.html">Privacy &amp; patient rights</a></nav>
+    <div>In crisis, call or text <b style="color:#fff">988</b></div>
   </div>
 </footer>
 
+<div class="bookbar"><a class="btn btn-primary" href="https://app2.rxnt.com/phr/#/patient-enrollment?275b43b0-bc7b-4ae8-a988-c2485a645a8e" target="_blank" rel="noopener">Request a visit</a><a class="btn btn-soft" href="tel:+13465238558">Call</a></div>
+
 <script>
 (function(){
-  var root=document.documentElement;
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var root=document.documentElement, reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
   var items=[].slice.call(document.querySelectorAll('.rv'));
-
   if('IntersectionObserver' in window && !reduce){
     root.classList.add('js');
     var vh=window.innerHeight||800;
-    // anything already on screen at load plays its entrance right away
-    items.forEach(function(el){
-      var r=el.getBoundingClientRect();
-      if(r.top<vh*0.95){ setTimeout(function(){el.classList.add('in')},60); }
-    });
-    var io=new IntersectionObserver(function(entries){
-      entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
-    },{rootMargin:'0px 0px -8% 0px',threshold:0.12});
+    items.forEach(function(el){ if(el.getBoundingClientRect().top<vh*0.95) setTimeout(function(){el.classList.add('in')},60); });
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{rootMargin:'0px 0px -8% 0px',threshold:0.1});
     items.forEach(function(el){ if(!el.classList.contains('in')) io.observe(el); });
-    // safety: never leave content hidden if the observer stalls
-    setTimeout(function(){ if(!items.some(function(el){return el.classList.contains('in')})) items.forEach(function(el){el.classList.add('in')}); },2500);
+    setTimeout(function(){ items.forEach(function(el){ el.classList.add('in'); }); },4000);
   }
+  // opening a service reveals anything inside it
+  document.querySelectorAll('.see').forEach(function(b){ b.addEventListener('click',function(){
+    var box=document.getElementById(b.getAttribute('aria-controls')), open=box.hidden;
+    box.hidden=!open; b.setAttribute('aria-expanded',String(open));
+    b.querySelector('span').textContent=open?'Minimize':'See more'; b.querySelector('i').textContent=open?'\u2212':'+';
+    if(!open){ var c=b.closest('article'); if(c.getBoundingClientRect().top<0) c.scrollIntoView({block:'start'}); }
+  }); });
+  document.querySelectorAll('details.story').forEach(function(d){ d.addEventListener('toggle',function(){ var w=d.closest('.about-wrap'); if(w) w.classList.toggle('story-open',d.open); d.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')}); }); });
 
-  // nav: transparent at top, soft solid once scrolling
-  var nav=document.getElementById('nav');
-  function onScroll(){ nav.classList.toggle('solid',(window.scrollY||0)>8); }
-  window.addEventListener('scroll',onScroll,{passive:true}); onScroll();
-
-  // mobile menu
-  var btn=document.getElementById('menuBtn'), drawer=document.getElementById('drawer');
-  btn.addEventListener('click',function(){
-    var open=drawer.hidden; drawer.hidden=!open; btn.setAttribute('aria-expanded',String(open)); btn.textContent=open?'Close':'Menu';
-  });
-  drawer.addEventListener('click',function(e){ if(e.target.tagName==='A'){ drawer.hidden=true; btn.setAttribute('aria-expanded','false'); btn.textContent='Menu'; } });
-
-  // services tabs
-  var tabs=[].slice.call(document.querySelectorAll('.tab'));
-  function pick(t){ tabs.forEach(function(x){ var on=x===t; x.setAttribute('aria-selected',String(on)); x.tabIndex=on?0:-1; document.getElementById(x.getAttribute('aria-controls')).hidden=!on; }); }
-  tabs.forEach(function(t,i){
-    t.addEventListener('click',function(){pick(t)});
-    t.addEventListener('keydown',function(e){ var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(d){ var n=tabs[(i+d+tabs.length)%tabs.length]; pick(n); n.focus(); e.preventDefault(); } });
-  });
-  document.querySelectorAll('.panel').forEach(function(p){ p.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')}); });
+  var b=document.getElementById('burger'), sh=document.getElementById('sheet');
+  b.addEventListener('click',function(){ var open=sh.hidden; sh.hidden=!open; b.setAttribute('aria-expanded',String(open)); b.textContent=open?'Close':'Menu'; });
+  sh.addEventListener('click',function(e){ if(e.target.tagName==='A'){ sh.hidden=true; b.setAttribute('aria-expanded','false'); b.textContent='Menu'; } });
 })();
 </script>
 </body>
